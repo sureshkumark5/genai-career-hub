@@ -1,5 +1,5 @@
 {
-  "lastVerified": "2026-11-24",
+  "lastVerified": "2026-11-30",
   "rings": ["Adopt", "Trial", "Assess", "Hold"],
   "items": [
     {"name": "Amazon Bedrock", "area": "Models", "ring": "Adopt", "what": "Managed access to Claude, Nova, Llama, OpenAI and other models inside your AWS account.", "why": "Default model layer for PHI workloads; application inference profiles give per-LOB cost tracking.", "url": "https://aws.amazon.com/bedrock/"},
@@ -17,8 +17,10 @@
     {"name": "Presidio", "area": "Safety", "ring": "Trial", "what": "Open-source PII detection and masking with custom recognizers.", "why": "Pre-LLM masking with member ID, NPI and claim-number recognizers.", "url": "https://microsoft.github.io/presidio/"},
     {"name": "Langfuse / Arize Phoenix", "area": "Observability", "ring": "Trial", "what": "Trace exploration, prompt versions, datasets and LLM-judge evals.", "why": "Developer-facing debugging and eval loops.", "url": "https://langfuse.com/"},
     {"name": "Garak / PyRIT / AgentDojo", "area": "Security", "ring": "Trial", "what": "Automated red-team suites for LLMs and agents.", "why": "Continuous security testing in CI.", "url": "https://github.com/NVIDIA/garak"},
+    {"name": "AgentCore Web Search / Web Answer", "area": "Agent platform", "ring": "Trial", "what": "Managed web search (InvokeWebSearch API or Gateway tool) and cited web answers over MCP.", "why": "Grounding on public sources without a third-party search key; USD 7 per 1,000 queries, Web Answer us-east-1 only.", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-web-search-api/"},
     {"name": "A2A v1.0", "area": "Protocols", "ring": "Assess", "what": "Agent-to-agent discovery and calls; v1.0 March 2026, now under the Agentic AI Foundation.", "why": "Only needed when agents from different teams or vendors must collaborate.", "url": "https://aaif.io/blog/a2a-joins-aaif"},
     {"name": "Strands Harness SDK", "area": "Agent SDK", "ring": "Assess", "what": "Ready-made open-source agent harness that runs on any cloud.", "why": "Fast prototyping; evaluate before standardizing.", "url": "https://aws.amazon.com/blogs/machine-learning/icymi-what-landed-for-ai-builders-in-august-2026/"},
+    {"name": "Amazon Connect Resolutions", "area": "Contact center", "ring": "Assess", "what": "Agentic back-office case work (disputes, claims, fraud) from SOPs, with human approvals and audit trail.", "why": "GA Nov 2026; strong fit for payer claims and appeals work, but pilot one LOB before committing.", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-connect-resolutions/"},
     {"name": "Self-hosted LiteLLM without hardening", "area": "Gateway", "ring": "Hold", "what": "Open-source AI gateway compromised on PyPI in March and October 2026.", "why": "If used, pin by hash, private mirror, isolated account. Prefer Bedrock-native controls.", "url": "https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm"},
     {"name": "Stateful MCP servers (pre-2026-07-28)", "area": "Protocols", "ring": "Hold", "what": "Session-based MCP servers built on the older spec.", "why": "Build new servers on the stateless spec; Roots, Sampling and Logging are deprecated.", "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog.md"}
   ]

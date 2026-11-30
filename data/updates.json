@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "week": "2026-11-30",
+      "headline": "re:Invent week opens with Connect Resolutions GA, AgentCore web search and a hijacked Microsoft agent-framework release",
+      "items": [
+        {"category": "Contact center", "title": "Amazon Connect Resolutions is GA", "summary": "Agentic solution for high-volume operational work such as disputes, fraud investigations and insurance claims: describe the process or upload SOPs, get a work plan, AI agents do the steps and humans approve exceptions, with an auditable record (19 Nov).", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-connect-resolutions/"},
+        {"category": "Contact center", "title": "Connect Customer agent assist gets interactive responses", "summary": "Cards, carousels, buttons and input fields in agent assist; the AI agent uses MCP tools in Connect or third-party systems to recommend and execute actions (16 Nov).", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/Connect-Custom-agent-interactive-responses/"},
+        {"category": "AWS GenAI", "title": "AgentCore Web Search API (InvokeWebSearch) is GA", "summary": "Call web search straight from the SDK/CLI without a Gateway; USD 7 per 1,000 queries, first 5,000 queries per month free per the release notes (10 Nov).", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-web-search-api/"},
+        {"category": "AWS GenAI", "title": "AgentCore Memory short-term retention up to 10 years", "summary": "Up from one year; set on the memory resource and applied per event at creation. Useful for regulated record-retention requirements (17 Nov).", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-memory-10-year-retention/"},
+        {"category": "Security", "title": "Microsoft agent-framework 1.26.1 and 1.26.2 hijacked on PyPI", "summary": "Malicious wheel steals env vars, cloud and CI/OIDC credentials via a .pth file; 1.26.0 is the last clean release. Check lockfiles and CI images, rotate exposed secrets.", "url": "https://www.ox.security/blog/breaking-hijacked-releases-of-microsofts-official-agent-framework-steals-azure-and-ci-credentials/"},
+        {"category": "Protocols", "title": "MCP moves to a more predictable release cycle", "summary": "Planned spec release cadence with a named release manager (11 Nov); MCP marked its second anniversary on 24 Nov. 2026-07-28 remains the current spec.", "url": "https://blog.modelcontextprotocol.io/"},
+        {"category": "Events", "title": "re:Invent 2026 runs 30 Nov – 4 Dec", "summary": "CEO keynote (Garman) 1 Dec; Data & AI keynote (Sivasubramanian) 2 Dec. Expect Bedrock/AgentCore/Connect launches; next week's update will cover them.", "url": "https://aws.amazon.com/events/reinvent/sessions/keynotes/"},
+        {"category": "Certification", "title": "No new AWS exam changes this month", "summary": "The Training and Certification blog has no exam news since September; AIB-C01 beta early-adopter deadline (15 Feb 2027) from last week stands.", "url": "https://aws.amazon.com/blogs/training-and-certification/category/aws-training-and-certification/"}
+      ],
+      "careerAction": "This week: pick one high-volume back-office workflow (for example claims appeals or payment disputes), write it up as a Connect Resolutions work plan with human approval points, and watch the 2 Dec Data & AI keynote for AgentCore changes that affect it."
+    },
+    {
       "week": "2026-11-24",
       "headline": "Baseline: certifications reshuffled, MCP went stateless, and AI supply-chain risk became real",
       "items": [
