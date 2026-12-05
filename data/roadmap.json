@@ -1,5 +1,5 @@
 {
-  "lastReviewed": "2026-11-30",
+  "lastReviewed": "2026-12-05",
   "positioning": {
     "title": "Agentic CX Platform Architect",
     "summary": "Few people combine 20 years of contact-center depth, a live enterprise Amazon Connect migration, and hands-on GenAI platform work in a regulated payer. Position yourself as the person who takes agentic AI from pilot to governed production in the contact center, not as a generic AI engineer.",
@@ -53,5 +53,56 @@
     "Monday: read this hub's new weekly update (10 minutes)",
     "Two evenings: one course module or one hands-on lab",
     "Friday: write 5 lines on what you learned and applied at work"
+  ],
+  "videos": [
+    {
+      "title": "OpenAI Engineer: Fastest way to become an AI Engineer in 2027",
+      "speaker": "Kiriti (ex-Google Ads infra, founding engineer at Kumo, OpenAI Codex team) with Aish Reganti",
+      "url": "https://www.youtube.com/watch?v=QSWCHXccCC4",
+      "length": "36 min",
+      "added": "2026-12-05",
+      "books": [
+        {
+          "title": "A Richard Feynman book (not named in the video), cited for the idea that if you can't explain something simply, you don't understand it",
+          "at": "29:22",
+          "url": "https://www.youtube.com/watch?v=QSWCHXccCC4&t=1762s"
+        }
+      ],
+      "takeaways": [
+        {
+          "at": "5:08",
+          "text": "About 95% of AI engineer roles are at the application layer: system design, scale and problem solving matter more than transformer maths. A master's or PhD only matters for foundation-model research."
+        },
+        {
+          "at": "8:40",
+          "text": "Ten quick demo projects don't stand out. One project built with intent does: a chosen dataset, metrics or a public benchmark, and the decisions explained."
+        },
+        {
+          "at": "10:16",
+          "text": "Write resume bullets as XYZ: accomplished X, measured by Y, by doing Z. Separate your own contribution from the team's."
+        },
+        {
+          "at": "17:37",
+          "text": "Certifications matter less than they used to. One can kickstart learning, but four don't beat none. Depth shows in how you talk about decisions."
+        },
+        {
+          "at": "22:43",
+          "text": "LeetCode isn't dead, but aim for about 250 common problems, not hard ones. Practise breaking a problem down, explaining it aloud and testing your code."
+        },
+        {
+          "at": "23:41",
+          "text": "OpenAI has cut coding rounds and leans on system design, even for early-career roles. Senior loops add deep dives on past projects and agents you've built."
+        },
+        {
+          "at": "27:52",
+          "text": "In interviews, set the stage before the details (most candidates skip this), don't name-drop terms you can't go deep on, and try to teach the interviewer something from your own experience."
+        },
+        {
+          "at": "33:28",
+          "text": "The best engineers remove friction: better evals, sandboxes, staging and feedback loops. Think agent-first: build the thing that builds it."
+        }
+      ],
+      "forYou": "Your edge is the enterprise depth he describes. Rewrite your Connect migration and GenAI CoE proof points in XYZ form with real numbers, and prepare one system-design story (Blueprint A with evals and guardrails) that teaches the listener something only a regulated contact center could. Treat AIP-C01 as structure, not as the differentiator."
+    }
   ]
 }

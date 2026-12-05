@@ -84,8 +84,30 @@
         )
       )),
       el("h2", { style: "margin-top:28px" }, "Weekly habit"),
-      el("ul", { class: "list" }, (r.weeklyHabits || []).map(h => el("li", null, h)))
+      el("ul", { class: "list" }, (r.weeklyHabits || []).map(h => el("li", null, h))),
+      (r.videos || []).length ? el("h2", { style: "margin-top:28px" }, "Videos worth your time") : null,
+      (r.videos || []).map(videoCard)
     ];
+  }
+
+  function stamp(url, at) {
+    const m = /^(?:(\d+):)?(\d+):(\d{2})$/.exec(at || "");
+    const u = safeUrl(url);
+    if (!m || !u) return null;
+    const secs = (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]);
+    const t = new URL(u); t.searchParams.set("t", secs + "s");
+    return link(t.href, at);
+  }
+
+  function videoCard(v) {
+    return el("article", { class: "card", style: "margin-bottom:16px" },
+      el("h3", null, link(v.url, v.title)),
+      el("p", { class: "meta" }, [v.speaker, v.length, v.added ? "added " + v.added : null].filter(Boolean).join(" · ")),
+      el("ul", { class: "list" }, (v.takeaways || []).map(t => el("li", null, stamp(v.url, t.at), t.at ? " " : null, t.text))),
+      (v.books || []).length ? el("p", null, el("strong", null, "Books mentioned: "),
+        v.books.map((b, i) => [i ? "; " : "", b.title, b.at ? " (" : null, b.at ? stamp(v.url, b.at) : null, b.at ? ")" : null])) : null,
+      v.forYou ? el("div", { class: "callout" }, el("strong", null, "For you"), v.forYou) : null
+    );
   }
 
   function certCard(c) {

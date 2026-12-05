@@ -79,6 +79,12 @@ if tech:
 road = load("roadmap")
 if road:
     need(road, ["positioning", "phases"], "roadmap")
+    for i, v in enumerate(road.get("videos", [])):
+        w = f"roadmap.videos[{i}]"
+        need(v, ["title", "url", "takeaways"], w)
+        https(v.get("url"), w)
+        for j, b in enumerate(v.get("books", [])):
+            need(b, ["title"], f"{w}.books[{j}]")
 
 play = load("playbook")
 if play:
