@@ -106,6 +106,7 @@
       el("ul", { class: "list" }, (v.takeaways || []).map(t => el("li", null, stamp(v.url, t.at), t.at ? " " : null, t.text))),
       (v.books || []).length ? el("p", null, el("strong", null, "Books mentioned: "),
         v.books.map((b, i) => [i ? "; " : "", b.title, b.at ? " (" : null, b.at ? stamp(v.url, b.at) : null, b.at ? ")" : null])) : null,
+      v.booksNote ? el("p", { class: "meta" }, v.booksNote) : null,
       v.forYou ? el("div", { class: "callout" }, el("strong", null, "For you"), v.forYou) : null
     );
   }

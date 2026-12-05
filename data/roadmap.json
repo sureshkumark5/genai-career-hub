@@ -56,6 +56,58 @@
   ],
   "videos": [
     {
+      "title": "Give Me 30 Minutes, I'll Give You 10+ Years of AI Engineering Knowledge",
+      "speaker": "Aish Reganti (ex-AWS tech lead): 9 AI engineering interview questions, each answered at 3 levels",
+      "url": "https://www.youtube.com/watch?v=bqDLbT1X9Y4",
+      "length": "31 min",
+      "added": "2026-12-05",
+      "books": [],
+      "booksNote": "No books mentioned. It cites a 2026 study of 42 LLM judges, the 'lost in the middle' long-context research and an Anthropic article on single vs multi-agent systems.",
+      "takeaways": [
+        {
+          "at": "0:40",
+          "text": "The frame: level 1 gives definitions, level 2 explains when to use what and the trade-offs, level 3 shows how it works in production. Aim every answer at level 3."
+        },
+        {
+          "at": "2:38",
+          "text": "Model choice: leaderboards only shortlist. Pick with your own product evals on a reference set, set a baseline, keep growing it from production failures, and regression-test before switching models."
+        },
+        {
+          "at": "6:56",
+          "text": "Fine-tuning comes last, after prompting, RAG and context engineering. Use it for a proven failure pattern, or to move a well-understood task, such as classifying claims, onto a smaller and cheaper model."
+        },
+        {
+          "at": "10:27",
+          "text": "A million-token window shows what fits, not what the model uses ('lost in the middle'). Compare long context with RAG on the same evals, and use prompt caching with a stable document prefix."
+        },
+        {
+          "at": "12:16",
+          "text": "Evals start from traces and error analysis on 50 to 60 hard, representative examples. Then calibrate LLM judges against domain-expert labels: judges can agree with each other and still disagree with humans."
+        },
+        {
+          "at": "15:24",
+          "text": "Debug RAG by separating retrieval from generation, then check context recall and precision. Choose which one matters for the use case and make the cheapest fix first, such as filters before re-chunking."
+        },
+        {
+          "at": "18:43",
+          "text": "Skills give progressive disclosure, and sub-agents give context isolation and can run smaller models for bounded tasks. Coordination costs mean more sub-agents don't automatically save money."
+        },
+        {
+          "at": "21:22",
+          "text": "Latency: trace where the 15 seconds go before fixing anything, split model time into time to first token and tokens per second, and treat perceived latency (streaming) separately."
+        },
+        {
+          "at": "24:43",
+          "text": "Stay with a single agent until it empirically breaks. Prefer an orchestrator with sub-agents over peer-to-peer, and don't treat agents like microservices."
+        },
+        {
+          "at": "28:45",
+          "text": "Security: authorise as the real user, not the service account, and keep untrusted content apart from instructions. Check user, data, action and destination outside the LLM before any sensitive tool call, then red-team it."
+        }
+      ],
+      "forYou": "This is close to your playbook checklist, so use it as an interview and design-review drill. Practise a level-3 answer for each of the nine questions using your own systems: Blueprint A for latency and single vs multi-agent, Blueprint B for RAG recall and precision, Blueprint C for fine-tuning a small claims classifier, and on-behalf-of tokens plus Cedar policy for security. Optional: their free 4-week AI system design bootcamp starts 28 Dec 2026 (link in the video description)."
+    },
+    {
       "title": "OpenAI Engineer: Fastest way to become an AI Engineer in 2027",
       "speaker": "Kiriti (ex-Google Ads infra, founding engineer at Kumo, OpenAI Codex team) with Aish Reganti",
       "url": "https://www.youtube.com/watch?v=QSWCHXccCC4",
