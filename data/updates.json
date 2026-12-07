@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "week": "2026-12-07",
+      "headline": "re:Invent recap: per-agent IAM identities, Claude Managed Agents on Bedrock, Bedrock Gateway budgets and new Connect manager and evaluation tools; no AWS exam changes",
+      "items": [
+        {"category": "Contact center", "title": "Connect Customer adds Manager Assist and per-AI-agent evaluation scores", "summary": "Announced at re:Invent (1 Dec) with predictive insights: managers ask in plain language why issues recur and get recommended fixes; each AI agent on a contact is scored separately (handoff rate, response completeness), with configurable human-handoff rules and every action recorded for compliance review.", "url": "https://cxtoday.com/in-brief/amazon-connect-adds-manager-assist-and-scores-each-ai-agent-on-a-case"},
+        {"category": "Contact center", "title": "Amazon Connect Health agents now handle routine inbound patient calls", "summary": "Expanded at HLTH (17 Nov): booking, refills, portal access and hours in one call, after hours, with escalation to staff and no clinical advice; Epic and Redox integrations. Provider-focused, but a pattern to watch for payer member services.", "url": "https://newsweek.com/amazon-is-giving-its-patient-facing-ai-agents-more-to-do-access-health-12730024"},
+        {"category": "AWS GenAI", "title": "Claude Managed Agents for Amazon Bedrock in public preview", "summary": "Long-running Claude agents operated by AWS (2 Dec); tools run in AgentCore Runtime sandboxes in your own account, MCP tools via AgentCore Gateway, CloudTrail and IAM included. No extra charge beyond Bedrock model and AWS resource pricing.", "url": "https://claude.com/blog/claude-managed-agents-for-amazon-bedrock"},
+        {"category": "Security", "title": "AWS IAM gives each AI agent its own identity (preview)", "summary": "SPIFFE-based agent and workload identities issued by STS after attestation (4 Dec): IAM role session for AWS calls, JWT-SVID and X.509-SVID for other services. Works with EKS, AgentCore Runtime and Gateway; no extra charge in preview.", "url": "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/"},
+        {"category": "AWS GenAI", "title": "AgentCore December release notes: Policy, Registry and Strands Box", "summary": "Policy adds third-party guardrail providers and checks on streamed responses, plus originIdentity matching (preview); Agent Registry adds workload quarantine and fleet cost/usage (preview); Runtime can run agents in Strands Box sandboxes (preview); SDK now in Rust.", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html"},
+        {"category": "AWS GenAI", "title": "Amazon Bedrock Gateway in preview", "summary": "Central inference governance: requests tied to IAM, Okta or Entra ID identities, dollar budgets per user, group or role enforced before the model call, logs to your S3 bucket. Access by sign-up; pricing not yet published.", "url": "https://aws.amazon.com/bedrock/gateway/"},
+        {"category": "Models", "title": "Amazon Ergo: Amazon's first open-weights model", "summary": "Announced 1 Dec for coding agents and multi-step work; on Bedrock at USD 1 / 3 per million input / output tokens, weights also on Hugging Face.", "url": "https://geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system"},
+        {"category": "Certification", "title": "No AWS exam or price changes at re:Invent", "summary": "The Training and Certification blog's newest post is still 27 Oct (DVA-C03 and SAP-C03 registration). AIB-C01 beta early-adopter deadline of 15 Feb 2027 stands; no new Anthropic Academy courses spotted.", "url": "https://aws.amazon.com/blogs/training-and-certification/"}
+      ],
+      "careerAction": "This week: in a sandbox account, request the IAM agent identity and Bedrock Gateway previews, give one Connect LOB agent its own workload identity plus a per-LOB dollar budget, and write a one-page CoE decision note on whether these replace your current shared-role and cost-tagging approach."
+    },
+    {
       "week": "2026-11-30",
       "headline": "re:Invent week opens with Connect Resolutions GA, AgentCore web search and a hijacked Microsoft agent-framework release",
       "items": [
