@@ -3,7 +3,7 @@
   "use strict";
 
   const DATA = {};
-  const FILES = ["updates", "certifications", "techstack", "roadmap", "playbook"];
+  const FILES = ["updates", "certifications", "techstack", "roadmap", "playbook", "interview"];
   const view = document.getElementById("view");
 
   // ---------- helpers ----------
@@ -200,6 +200,83 @@
     ];
   }
 
+  function viewInterview() {
+    const d = DATA.interview;
+    const qs = d.questions || [];
+    const cats = ["All"].concat([...new Set(qs.map(q => q.category))]);
+    const list = el("div", { class: "qa-list" });
+    const bar = el("div", { class: "filters", role: "group", "aria-label": "Filter questions" });
+    function qCard(q) {
+      const key = "practiced:" + q.id;
+      const done = !!store(key);
+      const box = el("input", { type: "checkbox", "aria-label": "Mark as practiced" });
+      box.checked = done;
+      const card = el("details", { class: "card qa" + (done ? " is-done" : "") },
+        el("summary", null,
+          el("span", { class: "badge" }, q.category), el("span", { class: "badge quiet" }, q.level),
+          el("span", { class: "qa-q" }, q.q)),
+        el("p", null, el("strong", null, "Level-3 answer: "), q.answer),
+        (q.followUps || []).length ? el("div", null, el("strong", null, "Likely follow-ups"),
+          el("ul", { class: "list" }, q.followUps.map(f => el("li", null, f)))) : null
+      );
+      box.addEventListener("change", () => { store(key, box.checked); card.classList.toggle("is-done", box.checked); });
+      card.append(el("label", { class: "done-toggle" }, box, "Practiced aloud (saved in this browser)"));
+      return card;
+    }
+    function apply(i) {
+      [...bar.children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+      list.replaceChildren(...qs.filter(q => i === 0 || q.category === cats[i]).map(qCard));
+    }
+    cats.forEach((c, i) => bar.append(el("button", { type: "button", onclick: () => apply(i) }, c)));
+    apply(0);
+
+    function design(x) {
+      return el("article", { class: "card design" },
+        el("span", { class: "badge" }, "Design " + x.id),
+        el("h3", { style: "margin-top:6px" }, x.title),
+        el("p", { class: "prompt" }, el("strong", null, "Interview prompt: "), x.prompt),
+        el("div", { class: "chips" }, (x.requirements || []).map(r => el("span", { class: "badge quiet" }, r))),
+        el("div", { class: "arch", role: "img", "aria-label": "Architecture for " + x.title },
+          (x.lanes || []).map(l => el("div", { class: "lane" },
+            el("div", { class: "lane-name" }, l.name),
+            el("div", { class: "lane-items" }, (l.items || []).map(it => el("span", { class: "box" }, it)))
+          ))
+        ),
+        el("div", { class: "design-cols" },
+          el("div", null, el("strong", null, "Request flow"), el("ol", { class: "list" }, (x.flow || []).map(f => el("li", null, f)))),
+          el("div", null,
+            el("strong", null, "Trade-offs to discuss"), el("ul", { class: "list" }, (x.tradeoffs || []).map(t => el("li", null, t))),
+            el("strong", { style: "display:block;margin-top:10px" }, "Metrics"), el("ul", { class: "list" }, (x.metrics || []).map(m => el("li", null, m))))
+        ),
+        x.probe ? el("div", { class: "callout", style: "margin:12px 0 0" }, el("strong", null, "What interviewers probe"), x.probe) : null
+      );
+    }
+
+    return [
+      el("h2", null, "GenAI interview prep"),
+      el("p", { class: "lead" }, d.intro + " Reviewed " + d.lastReviewed + "."),
+      el("h3", null, "Whiteboard answer framework"),
+      el("div", { class: "layers", style: "margin-bottom:24px" }, (d.framework || []).map((f, i) =>
+        el("div", { class: "layer" }, el("span", { class: "num" }, String(i + 1)), el("div", null, el("strong", null, f.step), el("div", { class: "meta" }, f.detail)))
+      )),
+      (d.videos || []).length ? el("h2", null, "Interview videos") : null,
+      el("div", { class: "grid", style: "margin-bottom:24px" }, (d.videos || []).map(v =>
+        el("article", { class: "card" },
+          el("span", { class: "badge quiet" }, v.kind || "Video"),
+          el("h3", { style: "margin-top:6px" }, link(v.url, v.title)),
+          v.added ? el("p", { class: "meta" }, "Added " + v.added) : null,
+          v.note ? el("p", null, v.note) : null
+        )
+      )),
+      el("h2", null, "Questions with model answers"),
+      el("p", { class: "lead" }, "Answer aloud first, then open the card to compare. Tick the ones you have practised."),
+      bar, list,
+      el("h2", { style: "margin-top:28px" }, "Use-case system designs"),
+      el("p", { class: "lead" }, "Each design shows the layers top to bottom, one request traced end to end, and the trade-offs to raise before the interviewer does."),
+      (d.designs || []).map(design)
+    ];
+  }
+
   function viewArchive() {
     const entries = DATA.updates.entries || [];
     return [
@@ -216,7 +293,7 @@
     ];
   }
 
-  const VIEWS = { week: viewWeek, career: viewCareer, certs: viewCerts, radar: viewRadar, playbook: viewPlaybook, archive: viewArchive };
+  const VIEWS = { week: viewWeek, career: viewCareer, certs: viewCerts, radar: viewRadar, playbook: viewPlaybook, interview: viewInterview, archive: viewArchive };
 
   function route() {
     const key = (location.hash || "#week").slice(1);

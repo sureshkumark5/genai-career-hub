@@ -1,0 +1,190 @@
+{
+  "lastReviewed": "2026-12-13",
+  "intro": "Practice bank for principal / architect GenAI interviews: a whiteboard framework, questions with level-3 answers, and six use-case system designs drawn from enterprise contact-center and health-payer work. Answer from your own systems first; the AWS services named are one way to build each design, not the only way.",
+  "framework": [
+    {"step": "Frame", "detail": "Restate the business goal, users, channels and the one metric that defines success (containment, handle time, cost per resolution)."},
+    {"step": "Constrain", "detail": "Ask about volume, latency budget, data sensitivity (PHI/PII), regions, accuracy bar and what a wrong answer costs."},
+    {"step": "Decide AI vs deterministic", "detail": "Keep known, regulated paths deterministic; use the LLM only where language is open-ended. Say why."},
+    {"step": "Draw the layers", "detail": "Channel, identity, routing/gateway, agent runtime, tools and knowledge, models, plus trust services (guardrails, policy, evals, observability, audit)."},
+    {"step": "Walk one request", "detail": "Trace a single request end to end with numbered steps and where state, identity and data cross boundaries."},
+    {"step": "Evaluate and operate", "detail": "Offline eval set, online metrics, LLM-judge calibration, tracing, cost per contact, rollback and model-swap plan."},
+    {"step": "Trade-offs and next steps", "detail": "Name two or three real alternatives you rejected and why, the main risks, and what you would build in phase 2."}
+  ],
+  "videos": [
+    {
+      "title": "GenAI interview video (long-form)",
+      "url": "https://youtu.be/OqS8-u-cJ1I",
+      "kind": "Video",
+      "added": "2026-12-13",
+      "note": "Added at your request. Summary pending: the video page could not be read from the update environment, so no takeaways are recorded yet."
+    },
+    {
+      "title": "GenAI interview short",
+      "url": "https://youtube.com/shorts/d4lU5dr5bF4",
+      "kind": "Short",
+      "added": "2026-12-13",
+      "note": "Added at your request. Summary pending: the video page could not be read from the update environment, so no takeaways are recorded yet."
+    },
+    {
+      "title": "Give Me 30 Minutes, I'll Give You 10+ Years of AI Engineering Knowledge",
+      "url": "https://www.youtube.com/watch?v=bqDLbT1X9Y4",
+      "kind": "Video",
+      "added": "2026-12-05",
+      "note": "Nine AI engineering interview questions, each answered at three levels. Full takeaways are on the Career plan tab; the questions below reuse its level-3 framing."
+    }
+  ],
+  "questions": [
+    {"id": "q-model-choice", "category": "Foundations", "level": "Senior", "q": "How do you choose a foundation model for a new use case?",
+     "answer": "Leaderboards only shortlist. Build a reference eval set from real tasks (50–100 hard examples), set a baseline, and compare two or three candidates on quality, latency (time to first token and tokens per second), cost per task and data-residency or BAA coverage. Route routine steps to a small model and keep the frontier model for reasoning. Re-run the same evals before any model swap.",
+     "followUps": ["How would you detect a regression after a provider updates a model?", "When would you choose an open-weights model you host yourself?"]},
+    {"id": "q-rag-vs-ft", "category": "Foundations", "level": "Senior", "q": "Prompting, RAG, long context or fine-tuning: how do you decide?",
+     "answer": "Go in order of cost and reversibility: prompting and context engineering, then RAG for knowledge that changes or must be cited, then long context when the corpus is small and stable (with prompt caching), and fine-tuning last, for a proven failure pattern or to move a well-understood task such as claim-type classification onto a smaller, cheaper model. Compare options on the same eval set rather than arguing in the abstract.",
+     "followUps": ["What data would you need to fine-tune a classifier safely with PHI?", "Why can a 1M-token window still miss facts?"]},
+    {"id": "q-rag-debug", "category": "RAG", "level": "Senior", "q": "Your RAG assistant gives wrong benefit answers. How do you debug it?",
+     "answer": "Split retrieval from generation. First check whether the right chunk was retrieved (context recall) and how much noise came with it (context precision); then check whether the model stayed faithful to what it retrieved. Fix the cheapest layer first: metadata filters (plan, state, effective date), query rewriting and hybrid search, then reranking, then re-chunking by document structure. Add every failure to the eval set.",
+     "followUps": ["How do you handle two versions of the same policy document?", "Which matters more here, recall or precision, and why?"]},
+    {"id": "q-rag-acl", "category": "RAG", "level": "Principal", "q": "How do you stop RAG from leaking documents a user is not allowed to see?",
+     "answer": "Enforce permissions at retrieval, not in the prompt. Tag every chunk with ACL and sensitivity metadata at ingestion, filter by the caller's identity (passed on-behalf-of, not a service account) in the vector query, and re-check before returning citations. Keep PHI out of shared indexes or use per-tenant indexes. Log which documents were used for each answer for audit.",
+     "followUps": ["What happens when a document's ACL changes after it was indexed?", "How would you test for leakage?"]},
+    {"id": "q-agent-single-multi", "category": "Agents", "level": "Principal", "q": "Single agent or multi-agent? When do you split?",
+     "answer": "Start with one agent and a small tool set; split only when evals show it breaking, for example too many tools, conflicting instructions or context overflow. Prefer an orchestrator with domain sub-agents over peer-to-peer chatter: sub-agents give context isolation and can run smaller models, but every hop adds latency, cost and failure modes. Agents are not microservices; do not split by team boundary.",
+     "followUps": ["How do sub-agents share state safely?", "Where does A2A fit versus MCP?"]},
+    {"id": "q-agent-tools", "category": "Agents", "level": "Senior", "q": "How do you design tools (MCP servers) for an enterprise agent?",
+     "answer": "Expose business actions, not raw APIs: get_member_eligibility, not GET /v3/members. Keep the first release read-only, give each tool a tight schema, clear description and idempotency key, and annotate risk (read, write, destructive). Put the MCP servers behind a gateway that applies identity, policy and rate limits, and version tools like APIs so evals can pin a version.",
+     "followUps": ["How do you stop a prompt-injected agent from calling a write tool?", "Stateless vs stateful MCP servers: which and why?"]},
+    {"id": "q-evals", "category": "Evals & LLMOps", "level": "Principal", "q": "How do you evaluate an LLM application before and after launch?",
+     "answer": "Offline: start from traces and error analysis, build a labelled set of representative and hard cases, score with code checks where possible and LLM judges where not, and calibrate judges against domain-expert labels. Gate releases on it. Online: sample production traces, track task success, escalation and hallucination signals, and feed failures back into the offline set. For agents, score the trajectory (right tools, right order) as well as the final answer.",
+     "followUps": ["How many examples is enough to start?", "How do you know your LLM judge is trustworthy?"]},
+    {"id": "q-latency", "category": "Evals & LLMOps", "level": "Senior", "q": "A voice agent takes 4 seconds to respond. How do you get it under 1.5?",
+     "answer": "Trace first: split ASR, routing, retrieval, each model call (time to first token vs generation) and TTS. Then cut hops (parallel tool calls, fewer agent turns), use a smaller model for routing, cache stable prompt prefixes, stream tokens into TTS, and keep retrieval in-region. Use filler or acknowledgement turns for perceived latency, and set a per-turn latency budget that fails over to a deterministic path.",
+     "followUps": ["What is your latency budget per component?", "When is speech-to-speech worth the trade-off?"]},
+    {"id": "q-cost", "category": "Evals & LLMOps", "level": "Principal", "q": "How do you control GenAI cost across 50 lines of business?",
+     "answer": "Make cost visible per LOB and per use case first: tagged inference profiles or a gateway that attributes every call to a team, with budgets and alerts. Then optimise: route by task difficulty, cache prompts, trim context, batch offline work, and measure cost per resolved contact rather than cost per token. Review the top five spenders monthly in the CoE.",
+     "followUps": ["Build or buy the AI gateway?", "How do you charge back shared platform cost?"]},
+    {"id": "q-guardrails", "category": "Security & governance", "level": "Senior", "q": "What guardrails do you put on a member-facing assistant?",
+     "answer": "Layer them: input checks (prompt attack, PII, denied topics), grounding checks on output (answer must cite retrieved content), output filters, and tool-level checks outside the LLM (who is the user, what data, what action, where it goes). Add policy as code (for example Cedar) for authorisation, human approval for member-impacting actions, and red-team before launch.",
+     "followUps": ["Where can guardrails add unacceptable latency?", "How do you handle a false positive that blocks a legitimate member?"]},
+    {"id": "q-injection", "category": "Security & governance", "level": "Principal", "q": "How do you defend an agent against indirect prompt injection?",
+     "answer": "Assume any retrieved or tool-returned content is untrusted. Keep it separated from instructions, never let it change the tool set or permissions, authorise every sensitive tool call outside the model against the real user's identity, constrain egress (no arbitrary URLs or email), and require confirmation for writes. Test with injection suites and keep agent identities least-privilege.",
+     "followUps": ["Give an example of an injection through a claims document.", "Why does on-behalf-of identity matter here?"]},
+    {"id": "q-phi", "category": "Security & governance", "level": "Principal", "q": "How do you run GenAI on PHI in a regulated payer?",
+     "answer": "Use only services and models covered by the BAA, keep data in approved regions and inside the account boundary, encrypt with customer-managed keys, minimise and redact what reaches the model, log prompts and outputs to a controlled audit store with retention rules, and run model-risk review and human oversight for decisions that affect members. Document all of it in the CoE's approval pattern so teams don't redo it.",
+     "followUps": ["What goes in your model-risk review?", "How do you handle a member's request to see how a decision was made?"]},
+    {"id": "q-cc-containment", "category": "Contact center", "level": "Principal", "q": "How do you raise self-service containment without hurting CSAT?",
+     "answer": "Measure resolution, not deflection: track repeat contacts within 7 days and transfer reasons. Authenticate early, keep high-volume known intents deterministic, use the AI agent for open-ended requests with a small tool set, and make the warm transfer good (summary, intent, auth status) so failure is cheap for the member. Roll out by intent and LOB, with A/B tests and simulated-customer testing before each release.",
+     "followUps": ["Which metrics go on the executive dashboard?", "How do you test a voice agent before production?"]},
+    {"id": "q-cc-migration", "category": "Contact center", "level": "Principal", "q": "How do you add GenAI during a large contact-center migration without derailing it?",
+     "answer": "Separate the platform migration from AI change: land each LOB on the new platform with like-for-like flows first, but design the hooks AI will need (data capture, transcripts, contact attributes, CRM context) from day one. Then add low-risk AI (post-call summaries, agent assist) before customer-facing agents. Reuse one paved-road kit across LOBs so the 50th onboarding is cheaper than the 5th.",
+     "followUps": ["What would you put in the paved-road kit?", "How do you sequence LOBs?"]},
+    {"id": "q-coe", "category": "Leadership", "level": "Principal", "q": "How would you set up a GenAI Centre of Excellence?",
+     "answer": "Run it as a platform team plus a governance forum, not a gatekeeper: provide the shared gateway, agent runtime, guardrails, eval harness and approved patterns; publish an intake and risk-tiering process with SLAs; measure value per use case; and grow champions in each LOB. Kill or scale pilots on evidence after a fixed window.",
+     "followUps": ["How do you prioritise 40 requested use cases?", "What do you centralise versus leave to LOB teams?"]},
+    {"id": "q-story", "category": "Leadership", "level": "Principal", "q": "Tell me about a GenAI system you took to production. What would you change?",
+     "answer": "Use the XYZ form: what you achieved (X), measured how (Y), by doing what (Z), and separate your role from the team's. Set the stage first (business problem, constraints), go deep on two decisions and their trade-offs, show the eval evidence, and end with one thing you would do differently and why. Prepare one contact-center story and one platform/CoE story.",
+     "followUps": ["What was the hardest trade-off?", "What failed in production and how did you find out?"]}
+  ],
+  "designs": [
+    {
+      "id": "D1",
+      "title": "Agentic voice self-service for member services",
+      "prompt": "Design an AI voice agent for a health payer's member line that handles eligibility, claim status and ID-card requests for 2M calls a month.",
+      "requirements": ["Authenticate before any PHI is spoken", "Under 1.5 s response per turn", "Escalate with context; no clinical advice", "Audit every tool call"],
+      "lanes": [
+        {"name": "Channel", "items": ["Amazon Connect voice", "Speech-to-speech or ASR/TTS", "Contact flow"]},
+        {"name": "Identity & routing", "items": ["Member verification (ANI + DOB/ID)", "Intent classifier", "Deterministic Lex path for top intents"]},
+        {"name": "Agent runtime", "items": ["Connect AI agent or Strands agent on AgentCore Runtime", "AgentCore Memory (session)", "Loop and token limits"]},
+        {"name": "Tools & knowledge", "items": ["AgentCore Gateway (MCP)", "Eligibility, claims, ID-card APIs (read-only)", "Benefits KB with citations"]},
+        {"name": "Models", "items": ["Small model for routing", "Frontier model on Bedrock for open requests"]},
+        {"name": "Trust", "items": ["Bedrock Guardrails", "Cedar policy per tool", "OpenTelemetry traces", "Audit store"]}
+      ],
+      "flow": ["Call arrives in Connect", "Verify member; load profile into contact attributes", "Classify intent; top intents go deterministic", "Open request goes to the AI agent with on-behalf-of identity", "Agent calls read-only MCP tools via Gateway; policy checks each call", "Grounded answer streamed to TTS", "Resolved: close and log; otherwise warm transfer with summary"],
+      "tradeoffs": ["Deterministic vs AI per intent: cost and predictability vs coverage", "Speech-to-speech lowers latency but gives less control than ASR → LLM → TTS", "Native Connect AI agents vs custom AgentCore agent: speed vs flexibility"],
+      "metrics": ["Containment and 7-day repeat-contact rate", "Per-turn p95 latency", "Transfer reasons", "Cost per resolved call"],
+      "probe": "Interviewers push on authentication timing, the latency budget and what happens when a tool times out mid-call."
+    },
+    {
+      "id": "D2",
+      "title": "Permission-aware RAG over benefits and policy documents",
+      "prompt": "Build an assistant that answers agents' and members' benefit questions from 200k plan documents that differ by plan, state and year.",
+      "requirements": ["Cite the exact source", "Never show content outside the caller's plan or role", "Handle document versions by effective date"],
+      "lanes": [
+        {"name": "Ingestion", "items": ["S3 landing", "Structure-aware chunking", "Metadata: plan, state, effective date, ACL"]},
+        {"name": "Index", "items": ["Bedrock Managed Knowledge Base or OpenSearch hybrid", "Per-sensitivity indexes"]},
+        {"name": "Query", "items": ["Query rewrite", "Identity-based metadata filter", "Reranker"]},
+        {"name": "Generation", "items": ["Bedrock model with cite-or-refuse prompt", "Contextual grounding check"]},
+        {"name": "Trust", "items": ["Retrieval audit log", "Offline eval set (recall, precision, faithfulness)"]}
+      ],
+      "flow": ["Document lands; parsed and chunked by section", "Chunks tagged and embedded; ACL stored with each chunk", "User asks; query rewritten with plan and date context", "Hybrid search filtered by caller's entitlements", "Rerank top results; build cited prompt", "Answer only if grounded; otherwise say so and route to a human"],
+      "tradeoffs": ["Managed KB vs self-built pipeline: speed vs control over chunking and ranking", "One index with filters vs per-tenant indexes: cost vs blast radius", "Long context for small plan sets vs RAG at scale"],
+      "metrics": ["Context recall and precision", "Faithfulness / citation accuracy", "Answer refusal rate", "Freshness lag after a policy update"],
+      "probe": "Expect questions on ACL changes after indexing, conflicting versions and how you measure hallucination."
+    },
+    {
+      "id": "D3",
+      "title": "Real-time agent assist and post-call automation",
+      "prompt": "Help 5,000 human agents with live suggestions, auto-summaries and QA scoring without adding to handle time.",
+      "requirements": ["Suggestions within 2 s of the customer's utterance", "Summary written to CRM at call end", "QA covers 100% of contacts"],
+      "lanes": [
+        {"name": "Capture", "items": ["Connect real-time transcription (Contact Lens)", "Event stream"]},
+        {"name": "Assist", "items": ["Connect agent assist / AI agent", "Knowledge retrieval", "Next-best-action tools via MCP"]},
+        {"name": "Post-call", "items": ["Summarisation model", "CRM write-back with agent review", "Auto QA scoring vs rubric"]},
+        {"name": "Trust", "items": ["PII redaction", "Supervisor review queue", "Eval of summary accuracy"]}
+      ],
+      "flow": ["Transcript streams as the call runs", "Intent and entities detected per turn", "Relevant knowledge and next steps surfaced to the agent", "Call ends; summary drafted", "Agent confirms or edits; written to CRM", "Contact scored against QA rubric; outliers to supervisor"],
+      "tradeoffs": ["Push suggestions vs on-demand: help vs distraction", "Auto-write summaries vs agent confirmation: speed vs accuracy and liability", "LLM QA vs sampled human QA: coverage vs calibration"],
+      "metrics": ["Average handle time and after-call work", "Suggestion acceptance rate", "Summary edit rate", "QA agreement with human reviewers"],
+      "probe": "Interviewers ask how you prove agent assist reduced handle time, and how you calibrate LLM QA scores."
+    },
+    {
+      "id": "D4",
+      "title": "Claims and appeals back-office agent with human approval",
+      "prompt": "Automate evidence gathering for claim appeals so nurses and adjusters only make the decision.",
+      "requirements": ["Agent gathers and summarises; humans decide", "Every step auditable", "Resume after failures; SLA tracking"],
+      "lanes": [
+        {"name": "Intake", "items": ["Appeal from Connect task, portal or mail", "Document extraction (IDP)"]},
+        {"name": "Orchestration", "items": ["Connect Resolutions work plan or Step Functions", "Approval gates", "SLA timers"]},
+        {"name": "Agents", "items": ["Evidence agent (claims, policy, clinical notes)", "Summary agent", "Letter-draft agent"]},
+        {"name": "Tools", "items": ["Claims system API", "Policy KB", "Case management"]},
+        {"name": "Trust", "items": ["Cedar policy (no write without approval)", "Audit trail", "Reviewer feedback to evals"]}
+      ],
+      "flow": ["Appeal arrives; documents extracted and classified", "Work plan created from SOP", "Agents gather claim history, policy text and notes", "Evidence packet with citations to reviewer", "Human decides; agent drafts the letter", "Human approves; decision logged and sent"],
+      "tradeoffs": ["Agent-planned vs SOP-defined workflow: flexibility vs predictability", "Durable orchestration vs agent loop: recoverability vs simplicity", "Which steps can ever be fully automated (regulatory view)"],
+      "metrics": ["Cycle time per appeal", "Reviewer time per case", "Evidence completeness score", "Overturn rate on second review"],
+      "probe": "Expect questions on where autonomy stops, how you handle missing documents and how you would defend the audit trail to a regulator."
+    },
+    {
+      "id": "D5",
+      "title": "Multi-LOB GenAI platform (the CoE paved road)",
+      "prompt": "Design a shared GenAI platform for 50+ lines of business with central governance and per-LOB cost control.",
+      "requirements": ["Self-service onboarding in days", "Per-LOB budgets and chargeback", "Central guardrails and model approval", "No team handles raw provider keys"],
+      "lanes": [
+        {"name": "Consumers", "items": ["LOB apps", "Connect flows", "Internal copilots"]},
+        {"name": "AI gateway", "items": ["Identity-bound access (IAM / IdP)", "Budgets and rate limits per LOB", "Model allow-list and routing"]},
+        {"name": "Agent platform", "items": ["AgentCore Runtime, Gateway, Identity, Memory", "Agent Registry", "Template repos"]},
+        {"name": "Shared services", "items": ["Managed Knowledge Bases", "MCP server catalogue", "Prompt and eval registry"]},
+        {"name": "Governance", "items": ["Risk tiering and intake", "Guardrail baselines", "Observability and cost dashboards"]}
+      ],
+      "flow": ["LOB submits use case; risk tier assigned", "Template repo provisioned with guardrails, evals and tracing", "LOB builds against the gateway with its own budget", "Eval gate before production", "Runtime metrics and cost roll up to the CoE dashboard", "Quarterly review: scale, fix or retire"],
+      "tradeoffs": ["Central gateway vs per-team direct access: control vs friction", "Managed gateway vs self-hosted (for example LiteLLM): ops burden vs flexibility", "Strict model allow-list vs fast access to new models"],
+      "metrics": ["Time to onboard a LOB", "Use cases in production vs pilots", "Cost per LOB vs budget", "Guardrail and eval-gate pass rates"],
+      "probe": "Expect questions on how you stop the CoE becoming a bottleneck and how you handle a LOB that wants an unapproved model."
+    },
+    {
+      "id": "D6",
+      "title": "Evaluation and observability pipeline for agents",
+      "prompt": "Design how you would test, monitor and safely change models and prompts for 30 production agents.",
+      "requirements": ["Catch regressions before release", "Trace every agent step", "Swap models with evidence"],
+      "lanes": [
+        {"name": "Instrumentation", "items": ["OpenTelemetry GenAI spans", "AgentCore Observability", "Trace store"]},
+        {"name": "Datasets", "items": ["Golden sets per use case", "Production failure mining", "Expert labels"]},
+        {"name": "Scoring", "items": ["Code checks", "Calibrated LLM judges", "Trajectory scoring", "AgentCore Evaluations"]},
+        {"name": "Release", "items": ["CI eval gate", "Shadow and canary", "Rollback"]},
+        {"name": "Operate", "items": ["Online quality sampling", "Cost and latency SLOs", "Weekly error review"]}
+      ],
+      "flow": ["Every request emits spans for model and tool calls", "Failures and low scores sampled into review", "Reviewed cases added to golden sets", "Change proposed (prompt, model, tool)", "CI runs evals; gate on quality, latency, cost", "Canary in production; promote or roll back"],
+      "tradeoffs": ["LLM judges vs human review: scale vs trust", "Open-source (Langfuse, Phoenix) vs managed tooling", "How much production data to store given PHI"],
+      "metrics": ["Eval pass rate per release", "Judge-human agreement", "Mean time to detect a regression", "Cost and latency vs SLO"],
+      "probe": "Interviewers want to hear how you started with error analysis, not with a metrics dashboard."
+    }
+  ]
+}

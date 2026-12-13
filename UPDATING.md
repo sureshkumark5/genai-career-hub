@@ -19,6 +19,7 @@ Only include items you opened and verified on a primary or reputable source. Nev
 - `data/updates.json`: add ONE new entry at the top with `week` = today's date (YYYY-MM-DD), a one-sentence `headline`, 3–8 `items` (category, title, summary, https url) and one `careerAction`. If nothing material changed, add a short entry saying so with 1–2 items.
 - `data/certifications.json`: update status, cost, fit or priority only when a source confirms it; add new credentials that fit; set `lastVerified`.
 - `data/techstack.json`: move items between rings or add items when there is a clear reason; set `lastVerified`.
+- `data/interview.json`: add or refine questions and use-case designs when a launch changes a recommended architecture (for example a preview going GA); add interview videos the owner shares; set `lastReviewed`.
 - `data/roadmap.json`: adjust goals when a change affects the plan (for example a beta window closing); set `lastReviewed`.
 - Keep entries newest first. Keep the archive; do not delete old weeks.
 

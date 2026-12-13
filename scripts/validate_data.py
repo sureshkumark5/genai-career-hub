@@ -90,6 +90,21 @@ play = load("playbook")
 if play:
     need(play, ["layers", "blueprints", "checklist"], "playbook")
 
+iv = load("interview")
+if iv:
+    need(iv, ["lastReviewed", "intro", "questions", "designs"], "interview")
+    qids = set()
+    for i, q in enumerate(iv.get("questions", [])):
+        need(q, ["id", "category", "level", "q", "answer"], f"interview.questions[{i}]")
+        if q.get("id") in qids:
+            err(f"interview.questions[{i}]: duplicate id {q.get('id')}")
+        qids.add(q.get("id"))
+    for i, dsg in enumerate(iv.get("designs", [])):
+        need(dsg, ["id", "title", "prompt", "lanes", "flow"], f"interview.designs[{i}]")
+    for i, v in enumerate(iv.get("videos", [])):
+        need(v, ["title", "url"], f"interview.videos[{i}]")
+        https(v.get("url"), f"interview.videos[{i}]")
+
 if errors:
     print("Data validation FAILED:")
     for e in errors:
