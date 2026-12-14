@@ -1,5 +1,5 @@
 {
-  "lastVerified": "2026-12-07",
+  "lastVerified": "2026-12-14",
   "items": [
     {
       "id": "aws-aip-c01",
@@ -249,6 +249,26 @@
       "url": "https://aws.amazon.com/certification/certified-machine-learning-specialty/",
       "sources": [
         "https://aws.amazon.com/certification/certified-machine-learning-specialty/"
+      ]
+    },
+    {
+      "id": "aws-mla-c02",
+      "name": "AWS Certified Machine Learning Engineer – Associate (MLA-C02)",
+      "vendor": "AWS",
+      "code": "MLA-C02",
+      "type": "certification",
+      "level": "Associate",
+      "cost": "USD 75 (beta); MLA-C01 standard price USD 150",
+      "free": false,
+      "status": "Beta since 29 September 2026; GA date TBD",
+      "fit": "Optional",
+      "priority": 14,
+      "why": "The refreshed associate exam now covers GenAI implementation (fine-tuning, RAG), agentic orchestration and more Bedrock. Useful if you want an associate-level ML credential, but AIP-C01 is the better fit for your CoE role.",
+      "prep": "English-only beta: 85 questions, 170 minutes, via Pearson VUE.",
+      "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+      "sources": [
+        "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/",
+        "https://aws.amazon.com/blogs/training-and-certification/updates-to-aws-certified-machine-learning-engineer-associate-mla-c02/"
       ]
     }
   ]
