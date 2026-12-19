@@ -117,3 +117,15 @@ h3 { font-size: 17px; margin: 0 0 4px; }
 .box { background: var(--panel); border: 1px solid var(--accent); border-radius: 6px; padding: 4px 8px; font-size: 14px; }
 .design-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 720px) { .design-cols { grid-template-columns: 1fr; } .lane { grid-template-columns: 1fr; gap: 4px; } }
+
+/* system design */
+.sd-groups { display: grid; gap: 12px; }
+.sd-group > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sd-group > summary::-webkit-details-marker { display: none; }
+.sd-group > summary::after { content: "+"; margin-left: auto; font-weight: 700; color: var(--accent); }
+.sd-group[open] > summary::after { content: "\2212"; }
+.sd-num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; display: grid; place-items: center; flex: none; }
+.sd-title { font-weight: 700; font-size: 17px; }
+.sd-group .card { background: var(--bg); }
+.sd-ask { font-style: italic; }
+.sd-progress { margin: -6px 0 14px; }

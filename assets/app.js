@@ -3,7 +3,7 @@
   "use strict";
 
   const DATA = {};
-  const FILES = ["updates", "certifications", "techstack", "roadmap", "playbook", "interview"];
+  const FILES = ["updates", "certifications", "techstack", "roadmap", "playbook", "sysdesign", "interview"];
   const view = document.getElementById("view");
 
   // ---------- helpers ----------
@@ -200,6 +200,106 @@
     ];
   }
 
+  function viewSysdesign() {
+    const s = DATA.sysdesign;
+    const groups = s.groups || [];
+    const allTopics = groups.flatMap(g => g.topics || []);
+    const keyOf = t => "studied:" + t.id;
+    const isAdded = (g, t) => !!(g.added || t.added);
+    const filters = [
+      ["All topics", () => true],
+      ["From the roadmap", (g, t) => !isAdded(g, t)],
+      ["Added for your move", (g, t) => isAdded(g, t)],
+      ["Not studied yet", (g, t) => !store(keyOf(t))]
+    ];
+    const progress = el("p", { class: "meta sd-progress" });
+    const bar = el("div", { class: "filters", role: "group", "aria-label": "Filter system design topics" });
+    const list = el("div", { class: "sd-groups" });
+    let current = 0;
+
+    function refreshCounts() {
+      const done = allTopics.filter(t => store(keyOf(t))).length;
+      progress.textContent = done + " of " + allTopics.length + " topics studied (saved in this browser)";
+      list.querySelectorAll("[data-group]").forEach(node => {
+        const g = groups.find(x => x.id === node.dataset.group);
+        const n = (g.topics || []).filter(t => store(keyOf(t))).length;
+        node.textContent = n + " of " + (g.topics || []).length + " studied";
+      });
+    }
+
+    function topicCard(g, t) {
+      const done = !!store(keyOf(t));
+      const box = el("input", { type: "checkbox", "aria-label": "Mark " + t.name + " as studied" });
+      box.checked = done;
+      const card = el("article", { class: "card sd-topic" + (done ? " is-done" : "") },
+        isAdded(g, t) ? el("span", { class: "badge good" }, "Added for you") : null,
+        el("h3", { style: "margin-top:6px" }, t.name),
+        el("p", null, t.what),
+        el("p", null, el("strong", null, "Enterprise angle: "), t.why),
+        el("p", { class: "sd-ask" }, el("strong", null, "Interview: "), t.ask),
+        el("p", { class: "meta" }, link(t.url, "Read: " + hostOf(t.url)))
+      );
+      box.addEventListener("change", () => {
+        store(keyOf(t), box.checked);
+        card.classList.toggle("is-done", box.checked);
+        refreshCounts();
+      });
+      card.append(el("label", { class: "done-toggle" }, box, "Studied"));
+      return card;
+    }
+
+    function apply(i) {
+      current = i;
+      [...bar.children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+      const nodes = [];
+      groups.forEach((g, gi) => {
+        const shown = (g.topics || []).filter(t => filters[i][1](g, t));
+        if (!shown.length) return;
+        nodes.push(el("details", { class: "card sd-group", open: gi === 0 || i !== 0 },
+          el("summary", null,
+            el("span", { class: "sd-num" }, String(gi + 1)),
+            el("span", { class: "sd-title" }, g.name),
+            g.added ? el("span", { class: "badge good" }, "Added") : null,
+            el("span", { class: "meta", "data-group": g.id })
+          ),
+          g.why ? el("p", { class: "lead", style: "margin:8px 0 12px" }, g.why) : null,
+          el("div", { class: "grid" }, shown.map(t => topicCard(g, t)))
+        ));
+      });
+      list.replaceChildren(...(nodes.length ? nodes : [el("p", { class: "empty" }, "Nothing here. Every topic in this filter is studied.")]));
+      refreshCounts();
+    }
+    filters.forEach(([label], i) => bar.append(el("button", { type: "button", onclick: () => apply(i) }, label)));
+    apply(current);
+
+    function seeAlso(id) {
+      const a = document.createElement("a");
+      a.href = "#interview";
+      a.textContent = "Design " + id + " on Interview prep";
+      return el("p", { class: "meta" }, "Worked answer: ", a);
+    }
+
+    return [
+      el("h2", null, "System design roadmap"),
+      el("p", { class: "lead" }, s.intro + " Reviewed " + s.lastReviewed + "."),
+      (s.principalLens || []).length ? el("div", { class: "callout" },
+        el("strong", null, "How to answer at principal level"),
+        el("ol", { class: "list" }, s.principalLens.map(x => el("li", null, x)))) : null,
+      bar, progress, list,
+      el("h2", { style: "margin-top:28px" }, "Practice problems"),
+      el("p", { class: "lead" }, "The roadmap's classic problems, each given a contact center or GenAI twist, plus problems built for your target roles. Answer aloud with the framework on Interview prep."),
+      el("div", { class: "grid" }, (s.problems || []).map(p =>
+        el("article", { class: "card" },
+          el("span", { class: "badge" + (p.added ? " good" : "") }, p.added ? "Contact center and GenAI" : "Classic, with a twist"),
+          el("h3", { style: "margin-top:6px" }, p.title),
+          el("p", null, p.prompt),
+          el("div", { class: "chips", style: "margin:8px 0" }, (p.focus || []).map(f => el("span", { class: "badge quiet" }, f))),
+          p.seeAlso ? seeAlso(p.seeAlso) : null
+        )
+      ))
+    ];
+  }
+
   function viewInterview() {
     const d = DATA.interview;
     const qs = d.questions || [];
@@ -293,7 +393,7 @@
     ];
   }
 
-  const VIEWS = { week: viewWeek, career: viewCareer, certs: viewCerts, radar: viewRadar, playbook: viewPlaybook, interview: viewInterview, archive: viewArchive };
+  const VIEWS = { week: viewWeek, career: viewCareer, certs: viewCerts, radar: viewRadar, playbook: viewPlaybook, sysdesign: viewSysdesign, interview: viewInterview, archive: viewArchive };
 
   function route() {
     const key = (location.hash || "#week").slice(1);
