@@ -1,5 +1,5 @@
 {
-  "lastVerified": "2026-12-14",
+  "lastVerified": "2026-12-19",
   "items": [
     {
       "id": "aws-aip-c01",
@@ -184,14 +184,15 @@
       "level": "Professional",
       "cost": "USD 300",
       "free": false,
-      "status": "Updated version announced September 2026",
+      "status": "Current version; registration open since October 2026, replaced SAP-C02 (last day 16 November 2026)",
       "fit": "Optional",
       "priority": 10,
       "why": "Broad architecture credibility for a principal role. Worth it if you do not already hold it; lower priority than AIP-C01.",
       "prep": "AWS Skill Builder Exam Prep Plan.",
-      "url": "https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/",
+      "url": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
       "sources": [
-        "https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/"
+        "https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/",
+        "https://aws.amazon.com/blogs/training-and-certification/register-now-updated-developer-associate-and-solutions-architect-professional-exams/"
       ]
     },
     {

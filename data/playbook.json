@@ -1,10 +1,10 @@
 {
-  "lastReviewed": "2026-11-24",
+  "lastReviewed": "2026-12-19",
   "intro": "One shared GenAI platform with six layers and a column of trust services; four blueprints cover most enterprise demand. Agents gather evidence and act within policy; humans make member-impacting decisions.",
   "layers": [
-    {"name": "Channels", "detail": "Amazon Connect voice, chat and tasks; member web and app; agent desktop; employee Teams or Slack; batch jobs."},
-    {"name": "Edge and identity", "detail": "WAF, API Gateway, enterprise IdP federation, member verification, on-behalf-of tokens passed to every tool."},
-    {"name": "Routing and AI gateway", "detail": "Small intent classifier first, LLM fallback for ambiguous requests; per-LOB keys, budgets, rate limits, PHI-aware model routing."},
+    {"name": "Channels", "detail": "Amazon Connect voice, chat, email and tasks; member web and app; agent desktop; employee Teams or Slack; batch jobs."},
+    {"name": "Edge and identity", "detail": "WAF, API Gateway, enterprise IdP federation, member verification, on-behalf-of tokens passed to every tool; a separate workload identity per agent (AWS IAM agent identity, preview) so CloudTrail shows which agent acted."},
+    {"name": "Routing and AI gateway", "detail": "Small intent classifier first, LLM fallback for ambiguous requests; per-LOB keys, budgets, rate limits, PHI-aware model routing (evaluate Amazon Bedrock Gateway, in preview, for identity-bound budgets)."},
     {"name": "Agent runtime", "detail": "Coordinator plus domain sub-agents (Strands or LangGraph) on AgentCore Runtime; harness with hooks, loop and token limits, checkpoints, approval gates."},
     {"name": "Tools and knowledge", "detail": "MCP gateway to claims, eligibility, CRM, case and scheduling APIs; Managed Knowledge Base or hybrid RAG with citations."},
     {"name": "Models", "detail": "Bedrock frontier model to reason, small model for routine steps, fine-tuned classifiers; BAA-covered models only for PHI."}
@@ -45,6 +45,7 @@
     "Decisions the agent may never make are listed",
     "End-user identity passed on-behalf-of to every tool",
     "Every tool is an MCP tool with a contract, owner and allowlist entry",
+    "MCP servers and agent SDKs pinned by version and image digest; agent auto-run hooks off and agent config files code-reviewed",
     "Only BAA-covered models see PHI; egress blocked by default",
     "Input, output and tool-call guardrails on, with healthcare PII recognizers",
     "Prompt-injection red-team suite passes",
