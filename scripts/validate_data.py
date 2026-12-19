@@ -105,6 +105,31 @@ if iv:
         need(v, ["title", "url"], f"interview.videos[{i}]")
         https(v.get("url"), f"interview.videos[{i}]")
 
+sd = load("sysdesign")
+if sd:
+    need(sd, ["lastReviewed", "intro", "groups", "problems"], "sysdesign")
+    if not DATE.match(sd.get("lastReviewed", "")):
+        err("sysdesign: lastReviewed must be YYYY-MM-DD")
+    tids = set()
+    for i, g in enumerate(sd.get("groups", [])):
+        w = f"sysdesign.groups[{i}]"
+        need(g, ["id", "name", "topics"], w)
+        for j, t in enumerate(g.get("topics", [])):
+            tw = f"{w}.topics[{j}]"
+            need(t, ["id", "name", "what", "why", "ask", "url"], tw)
+            https(t.get("url"), tw)
+            if "lnkd.in" in str(t.get("url", "")):
+                err(f"{tw}: link to the source page itself, not a lnkd.in shortlink")
+            if t.get("id") in tids:
+                err(f"{tw}: duplicate id {t.get('id')}")
+            tids.add(t.get("id"))
+    design_ids = {d.get("id") for d in (iv or {}).get("designs", [])}
+    for i, p in enumerate(sd.get("problems", [])):
+        w = f"sysdesign.problems[{i}]"
+        need(p, ["id", "title", "prompt"], w)
+        if p.get("seeAlso") and p["seeAlso"] not in design_ids:
+            err(f"{w}: seeAlso {p['seeAlso']!r} is not a design id in interview.json")
+
 if errors:
     print("Data validation FAILED:")
     for e in errors:

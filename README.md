@@ -7,6 +7,7 @@ A small static web app that tracks enterprise GenAI for an Amazon Connect and AW
 - **Certifications**: AWS GenAI certifications, free microcredentials and free courses, ranked, with a "done" tracker saved in your browser
 - **Tech radar**: AWS GenAI and open-source stack in Adopt / Trial / Assess / Hold rings
 - **Playbook**: reference architecture, four blueprints and a production-readiness checklist
+- **System design**: a roadmap of 80+ topics (fundamentals to GenAI and contact center real-time systems), each with an enterprise angle, an interview question and a checked source, plus practice problems; a "studied" tracker is saved in your browser
 - **Archive**: every weekly update
 
 ## How it works
