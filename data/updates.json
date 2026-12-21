@@ -1,6 +1,43 @@
 {
   "entries": [
     {
+      "week": "2026-12-21",
+      "headline": "Short, quiet window since 19 Dec: Connect extends answering machine detection to agent outbound calls, AWS WAF now blocks AI offensive-agent infrastructure, Bedrock costs can be split by model in Cost Categories, and the next MCP spec slips to March 2027; no AWS exam changes",
+      "items": [
+        {
+          "category": "Contact center",
+          "title": "Answering Machine Detection now covers agent-initiated outbound calls and agent-first callbacks",
+          "summary": "Posted 17 Dec: AMD was limited to Outbound Campaigns and customer-first callbacks; outbound whisper flows can now hang up, leave a pre-recorded message after the greeting or schedule a follow-up, and agents can hear a 'Voicemail detected' whisper. All Regions where Connect is available; requires Connect Customer.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-answering-machine-detection/"
+        },
+        {
+          "category": "Security",
+          "title": "AWS WAF IP reputation rules now block Agentic Offensive Framework infrastructure",
+          "summary": "Posted 17 Dec: the IP reputation list managed rule group now flags IPs tied to 11 AI-driven attack frameworks (for example CyberStrike, HexStrike, PentAGI, Strix), from Amazon threat intelligence including MadPot. Automatic, no extra charge, all WAF Regions; AWS suggests pairing it with the Anonymous IP list, rate-based rules and Bot Control.",
+          "url": "https://aws-news.com/article/2026-12-17-aws-waf-now-detects-agentic-offensive-framework-infrastructure"
+        },
+        {
+          "category": "AWS GenAI",
+          "title": "AWS Cost Categories can split Amazon Bedrock spend by model, provider, inference type and feature",
+          "summary": "Posted 15 Dec: cost category rules can use Bedrock product attributes, so chargeback to lines of business shows up in Cost Explorer, Budgets and the Cost and Usage Report. No extra charge; all Regions except GovCloud and China.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/"
+        },
+        {
+          "category": "Protocols",
+          "title": "Next MCP specification now targeted for 30 March 2027",
+          "summary": "The MCP roadmap (updated 16 Nov) moves the next spec release from December 2026 to 30 March 2027, the first on a six-month cycle. Priority areas include server-initiated events, HTTP over stdio, DPoP and agent identity and delegation (workload identity federation, ID-JAG, token exchange), and a redesigned tools/call result shape. 2026-07-28 stays the current spec.",
+          "url": "https://modelcontextprotocol.io/development/roadmap"
+        },
+        {
+          "category": "Certification",
+          "title": "No AWS AI exam or price changes",
+          "summary": "No new, retired or repriced AWS AI certifications since 19 Dec. The AWS feed from 17-18 Dec has no certification items; MLA-C02 remains in beta and SAP-C03 has replaced SAP-C02.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+        }
+      ],
+      "careerAction": "This week: set up one AWS Cost Category that splits Bedrock spend by model and inference type for two pilot lines of business, and put the resulting chargeback view into the CoE's monthly report; it gives you a concrete FinOps story for architect interviews and for the 50-LOB Connect rollout."
+    },
+    {
       "week": "2026-12-19",
       "headline": "Connect brings AI agent traces to chat and OAuth to MCP data requests, AgentCore Gateway tolerates failed MCP servers, and a worm now poisons AI coding-agent configs; no AWS exam changes",
       "items": [
