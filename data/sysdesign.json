@@ -1,5 +1,5 @@
 {
-  "lastReviewed": "2026-12-19",
+  "lastReviewed": "2026-12-27",
   "intro": "Built from a LinkedIn System Design Roadmap post (50+ topics), with two groups and extra topics added for a Principal GenAI and contact center move. Each topic has a one-line idea, why it matters for enterprise contact center and AWS GenAI work, a likely interview question and one source that was opened and checked.",
   "principalLens": [
     "Start from requirements and numbers: calls, turns, tokens, latency budget.",
@@ -496,7 +496,7 @@
           "id": "rel-ha",
           "name": "High availability",
           "what": "Remove single points of failure across zones and Regions, and practice failing over.",
-          "why": "Amazon Connect Global Resiliency links instances in a Region pair (for example N. Virginia and Oregon) and shifts calls and agents in 10% steps. Pair it with cross-Region inference and replicated config.",
+          "why": "Amazon Connect Global Resiliency links instances in a Region pair (for example N. Virginia and Oregon) and shifts calls and agents in 10% steps. Since Dec 2026, Customer Profiles can replicate across the same pair (enabled through your AWS account team). Pair it with cross-Region inference and replicated config.",
           "ask": "Walk me through a Region failover for voice, chat, agent desktops and the AI layer.",
           "url": "https://docs.aws.amazon.com/connect/latest/adminguide/setup-connect-global-resiliency.html"
         },
@@ -973,6 +973,7 @@
       "prompt": "Survive a Region outage for voice, chat, agent desktops and the GenAI layer.",
       "focus": [
         "Global Resiliency",
+        "Customer Profiles replication",
         "Cross-Region inference",
         "Replicated config",
         "Game days"
