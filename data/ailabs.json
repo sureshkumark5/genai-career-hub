@@ -1,0 +1,27 @@
+{
+  "lastReviewed": "2026-12-27",
+  "intro": "Yes, frontier AI labs are a realistic option. Both Anthropic and OpenAI hire in India, and their India roles are mostly customer-facing technical roles, where your enterprise architecture, AWS depth and executive communication count most. Openings change daily; the roles below were seen on the companies' own careers pages on the date shown, so check the live page before applying.",
+  "fit": [
+    {"role": "Applied AI Architect (Anthropic) / Applied AI Engineer or Solutions Engineer (OpenAI)", "why": "Pre- and post-sales technical adviser to large enterprises. The best fit for 20 years of enterprise delivery plus GenAI platform work."},
+    {"role": "Partner solutions architect (Anthropic Applied AI Architect, Partnerships; OpenAI Applied AI Engineer, Partner – AWS)", "why": "Works with global systems integrators and cloud providers. Your AWS and Cognizant context fits unusually well."},
+    {"role": "Forward-deployed or AI deployment engineer", "why": "More hands-on coding. Your weakest fit unless you can show production Python and evaluation work."}
+  ],
+  "gap": "What these roles ask for that you should show publicly: hands-on Python, agents you built, LLM evaluations, and a prototype-to-production story with numbers. Your Bedrock and AgentCore CoE work and contact-center GenAI use cases are the strongest material.",
+  "companies": [
+    {"name": "Anthropic", "where": "Bengaluru (opened 16 February 2026)", "roles": "As of 27 December 2026 the Bengaluru board listed five Applied AI Architect roles (including Global Customers and Partnerships), two sales roles and an economist; no India software engineering or research roles.", "url": "https://www.anthropic.com/news/bengaluru-office-partnerships-across-india", "careers": "https://www.anthropic.com/careers"},
+    {"name": "OpenAI", "where": "New Delhi; Mumbai and Bengaluru offices announced 18 February 2026", "roles": "India postings seen include Applied AI Engineer (Technical Success), Solutions Engineer, and Applied AI Engineer, Partner – AWS (Bangalore or remote).", "url": "https://openai.com/index/openai-for-india/", "careers": "https://openai.com/careers/"},
+    {"name": "AWS", "where": "Bengaluru, Hyderabad, Mumbai, Gurugram and more", "roles": "Principal-level customer-facing roles in Professional Services, such as data and agentic architects, alongside the AWS Agentic AI engineering teams.", "url": "https://amazon.jobs/en/jobs/10472149/principal-data-and-agentic-architect-professional-services", "careers": "https://www.amazon.jobs/"},
+    {"name": "Microsoft", "where": "Bengaluru, Hyderabad, Gurugram, Mumbai, Noida", "roles": "Principal Solution Architect – Apps & AI roles in Hyderabad (Azure OpenAI and agentic systems) were listed.", "url": "https://careers.microsoft.com/v2/global/en/locations/india.html", "careers": "https://careers.microsoft.com/"},
+    {"name": "Google DeepMind", "where": "Bengaluru", "roles": "Mostly research and engineering, not field roles.", "url": "https://deepmind.google/careers/", "careers": "https://deepmind.google/careers/"},
+    {"name": "Sarvam AI", "where": "Bengaluru, Delhi, Mumbai", "roles": "Deployment Engineer, Solution Architect and a Staff Engineer for telephony were listed.", "url": "https://sarvam.ai/careers", "careers": "https://sarvam.ai/careers"},
+    {"name": "Uniphore (conversational AI for contact centers)", "where": "Chennai (IIT Madras Research Park) and Bengaluru", "roles": "Contact-center AI; roles change often.", "url": "https://www.uniphore.com/contact/", "careers": "https://www.uniphore.com/"},
+    {"name": "Genesys", "where": "Bengaluru, Chennai, Hyderabad", "roles": "Contact-center platform with India engineering and field teams.", "url": "https://www.genesys.com/global-offices", "careers": "https://www.genesys.com/"},
+    {"name": "Five9", "where": "Chennai", "roles": "Contact-center platform; office functions not stated publicly.", "url": "https://www.five9.com/node/6057", "careers": "https://www.five9.com/"},
+    {"name": "Observe.AI", "where": "Bengaluru", "roles": "Contact-center AI; no open roles were visible when checked.", "url": "https://www.observe.ai/careers", "careers": "https://www.observe.ai/careers"}
+  ],
+  "interviews": [
+    {"company": "OpenAI", "summary": "Résumé review, intro calls, a skills assessment (pair coding, take-home or tests), then 4 to 6 hours of final interviews over one or two days. They assess problem solving, communication, mission fit and how fast you ramp up.", "url": "https://openai.com/interview-guide/"},
+    {"company": "Anthropic", "summary": "No public stage-by-stage guide. Its candidate AI guidance allows Claude to polish an application you drafted, but not to invent experience; take-homes and live interviews are without AI unless told otherwise.", "url": "https://www.anthropic.com/candidate-ai-guidance"}
+  ],
+  "notes": "Sierra has no India office. Glean, Krutrim, Cohere, Mistral, Perplexity and Decagon could not be verified on their own pages, so they are left out."
+}

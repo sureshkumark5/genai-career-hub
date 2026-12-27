@@ -131,3 +131,21 @@ h3 { font-size: 17px; margin: 0 0 4px; }
 .sd-group .card { background: var(--bg); }
 .sd-ask { font-style: italic; }
 .sd-progress { margin: -6px 0 14px; }
+
+/* tracks */
+.subtabs { display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; padding-bottom: 10px; border-top: 1px solid var(--line); }
+.subtabs[hidden] { display: none; }
+.subtabs a { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: var(--muted); white-space: nowrap; font-size: 14px; font-weight: 600; }
+.subtabs a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.area { margin-bottom: 18px; scroll-margin-top: 170px; }
+.res-list li { margin: 8px 0; }
+.plan { margin-bottom: 18px; }
+.warn-callout { background: var(--warn-soft); }
+.domains { margin: 14px 0; display: grid; gap: 10px; }
+.domain-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; font-size: 15px; }
+.bar { height: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin: 4px 0; }
+.bar span { display: block; height: 100%; background: var(--accent); }
+.options { list-style: none; padding-left: 0; margin: 6px 0; }
+.options li { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; margin: 6px 0; background: var(--bg); }
+.answer summary { cursor: pointer; color: var(--accent); font-weight: 600; margin-top: 6px; }
+@media (max-width: 640px) { .area { scroll-margin-top: 12px; } }

@@ -130,6 +130,73 @@ if sd:
         if p.get("seeAlso") and p["seeAlso"] not in design_ids:
             err(f"{w}: seeAlso {p['seeAlso']!r} is not a design id in interview.json")
 
+def check_date(obj, name):
+    if not DATE.match(str((obj or {}).get("lastReviewed", ""))):
+        err(f"{name}: lastReviewed must be YYYY-MM-DD")
+
+
+sk = load("skills")
+if sk:
+    check_date(sk, "skills")
+    need(sk, ["intro", "areas"], "skills")
+    for i, a in enumerate(sk.get("areas", [])):
+        w = f"skills.areas[{i}]"
+        need(a, ["id", "name", "competencies", "resources", "projects"], w)
+        for j, r in enumerate(a.get("resources", [])):
+            need(r, ["title", "url"], f"{w}.resources[{j}]")
+            https(r.get("url"), f"{w}.resources[{j}]")
+
+cp = load("certplans")
+if cp:
+    check_date(cp, "certplans")
+    for i, p in enumerate(cp.get("plans", [])):
+        w = f"certplans.plans[{i}]"
+        need(p, ["id", "name", "status", "facts", "resources"], w)
+        total = sum(d.get("weight", 0) for d in p.get("domains", []))
+        if p.get("domains") and total != 100:
+            err(f"{w}: domain weights add up to {total}, not 100")
+        for j, r in enumerate(p.get("resources", [])):
+            https(r.get("url"), f"{w}.resources[{j}]")
+
+pr = load("practice")
+if pr:
+    check_date(pr, "practice")
+    pids = set()
+    for i, q in enumerate(pr.get("questions", [])):
+        w = f"practice.questions[{i}]"
+        need(q, ["id", "domain", "type", "q", "options", "answer", "why", "source"], w)
+        if q.get("id") in pids:
+            err(f"{w}: duplicate id {q.get('id')}")
+        pids.add(q.get("id"))
+        letters = {o[:1] for o in q.get("options", [])}
+        if not set(q.get("answer", [])) <= letters:
+            err(f"{w}: answer not among option letters")
+        if q.get("type") == "multi" and len(q.get("answer", [])) < 2:
+            err(f"{w}: multi question needs 2+ answers")
+        https(q.get("source"), w)
+    for j, x in enumerate(pr.get("studySources", [])):
+        https(x.get("url"), f"practice.studySources[{j}]")
+
+amz = load("amazon")
+if amz:
+    check_date(amz, "amazon")
+    need(amz, ["principles", "howToAnswer", "design", "sources"], "amazon")
+    if len(amz.get("principles", [])) != 16:
+        err("amazon: expected 16 Leadership Principles")
+    for i, p in enumerate(amz.get("principles", [])):
+        need(p, ["name", "means", "questions", "lookFor", "story"], f"amazon.principles[{i}]")
+    for j, x in enumerate(amz.get("sources", [])):
+        https(x.get("url"), f"amazon.sources[{j}]")
+
+labs = load("ailabs")
+if labs:
+    check_date(labs, "ailabs")
+    for i, c in enumerate(labs.get("companies", [])):
+        w = f"ailabs.companies[{i}]"
+        need(c, ["name", "where", "roles", "url"], w)
+        https(c.get("url"), w)
+        https(c.get("careers"), w + ".careers")
+
 if errors:
     print("Data validation FAILED:")
     for e in errors:

@@ -1,0 +1,98 @@
+{
+  "lastReviewed": "2026-12-27",
+  "intro": "Prep for Principal and Senior Principal roles at Amazon and AWS, built from Amazon's own interview guidance and reputable public sources. Questions are common paraphrases, not leaked questions. Story hints point to your own work; loop details from coaching sites and forums vary by team, so confirm with the recruiter.",
+  "howToAnswer": [
+    "Use STAR (Situation, Task, Action, Result) and end on a measurable result with a baseline. Amazon also suggests adding what you would improve.",
+    "Say \"I\" for your own actions while still crediting the team.",
+    "Keep each story to about 2 to 4 minutes, and put the detail you'd be asked for into the first answer.",
+    "Prepare one or two distinct stories per principle rather than reusing one story everywhere.",
+    "Include real failures and what you changed afterwards; be self-critical rather than blaming others.",
+    "Expect deep follow-up probing (who was involved, what exactly you did, what the numbers were). Interviewers may spend 10 to 15 minutes on one point.",
+    "For principal level, show scope across organizations, turning ambiguity into clear direction, influence without authority, and business and cost judgment."
+  ],
+  "process": [
+    "A phone screen, then a loop of roughly 2 to 7 interviewers, each covering two or three principles.",
+    "A Bar Raiser from another team acts as an objective steward of the principles and has a strong say in the decision.",
+    "No brain teasers. Some roles ask for a writing sample, because Amazon works from 1 to 6 page narratives rather than slides.",
+    "For principal loops, public accounts mention several design rounds, deep dives on past systems and sometimes a written exercise before the loop (anecdotal; confirm with your recruiter)."
+  ],
+  "principles": [
+    {"name": "Customer Obsession", "means": "Start from the customer and work backwards; earn and keep trust.", "questions": ["Tell me about a difficult customer and how you handled them.", "Tell me about a time a customer asked for one thing but needed another."], "lookFor": "Decisions driven by the end customer's experience, not the organization's convenience.", "story": "Redesigning IVR or routing around member pain (abandon rate, handle time, CSAT) during the Connect migration."},
+    {"name": "Ownership", "means": "Think long term, act for the whole company, never say \"not my job\".", "questions": ["Tell me about something you did that was outside your job description.", "Tell me about an important decision you made without your manager's approval."], "lookFor": "Acting for the whole enterprise and owning mistakes.", "story": "Taking on a cross-LOB shared component (common flows, observability or telephony) that no single LOB owned."},
+    {"name": "Invent and Simplify", "means": "Push for new ideas and simpler designs; accept being misunderstood for a while.", "questions": ["Tell me about a process you redesigned.", "Tell me about a complex problem you solved with a simple solution."], "lookFor": "Simplification, reuse and MVP thinking.", "story": "A reusable migration blueprint or the GenAI CoE paved road instead of bespoke builds per LOB."},
+    {"name": "Are Right, A Lot", "means": "Strong judgment; seek diverse views and try to disprove your own beliefs.", "questions": ["Tell me about a judgment call you made without data.", "Tell me about a time another view changed your mind."], "lookFor": "Good judgment and testing your own assumptions.", "story": "Choosing phased vs big-bang cutover, or a model for a GenAI use case, where a pilot proved you right or changed your mind."},
+    {"name": "Learn and Be Curious", "means": "Keep learning and exploring new possibilities.", "questions": ["Tell me about a time you had to learn something quickly.", "What have you done recently to work more effectively?"], "lookFor": "Self-driven learning tied to outcomes.", "story": "Getting up to speed on agentic AI, Bedrock and AgentCore and turning it into the CoE; this hub is evidence."},
+    {"name": "Hire and Develop the Best", "means": "Raise the bar with each hire and grow other leaders.", "questions": ["Tell me about a teammate you helped who was struggling.", "Tell me about working with people more expert than you."], "lookFor": "Raising the bar; for an IC, mentoring counts.", "story": "Building the CoE's engineering bench or mentoring LOB architects through their migrations."},
+    {"name": "Insist on the Highest Standards", "means": "Keep raising the bar and fix problems so they stay fixed.", "questions": ["Tell me about a project you wish you had done better.", "Tell me about a time you wouldn't accept good enough."], "lookFor": "Mechanisms that stop defects travelling downstream.", "story": "Go-live readiness gates for cutovers, or an evaluation and guardrail bar before any GenAI use with PHI."},
+    {"name": "Think Big", "means": "Set a bold direction and look for unconventional ways to serve customers.", "questions": ["What is your most significant accomplishment and why?", "Tell me about persuading a team to take a big risk."], "lookFor": "A bold multi-year vision broken into executable steps.", "story": "An AI-native contact center on Connect and Bedrock across 50+ LOBs, not just a lift and shift."},
+    {"name": "Bias for Action", "means": "Speed matters; many decisions are reversible; take calculated risks.", "questions": ["Tell me about an urgent decision you made without full data.", "Tell me about launching with known risks."], "lookFor": "Telling one-way from two-way doors.", "story": "The two-week GenAI claims-agent competition build, or a reversible fix during a cutover incident."},
+    {"name": "Frugality", "means": "Do more with less; constraints breed invention.", "questions": ["Tell me about delivering with a limited budget.", "Tell me about removing cost or waste."], "lookFor": "Invention under constraint, not budget growth.", "story": "Licence and telephony savings from the Connect move, or cutting Bedrock cost with model tiering and caching."},
+    {"name": "Earn Trust", "means": "Listen, speak candidly, be vocally self-critical.", "questions": ["Tell me about difficult feedback you received.", "Tell me about influencing a peer who disagreed with you."], "lookFor": "Candour, cross-organization influence and owning mistakes openly.", "story": "Winning over sceptical LOB leaders or compliance and security teams for GenAI, including a mistake you owned."},
+    {"name": "Dive Deep", "means": "Work at every level, audit often, question metrics that disagree with anecdotes.", "questions": ["Tell me about a project that needed deep analysis.", "What is the most complex problem you have worked on?"], "lookFor": "Root cause with data, and comfort under detailed probing.", "story": "Root-causing a post-migration issue (call drops, latency, misrouting) down to config, carrier or Lambda level."},
+    {"name": "Have Backbone; Disagree and Commit", "means": "Challenge decisions respectfully, then commit fully.", "questions": ["Tell me about a conflict with your manager or a peer.", "Tell me about committing to a decision you disagreed with."], "lookFor": "Data-backed dissent followed by full commitment.", "story": "Pushing back on a risky cutover date or a GenAI use case without guardrails, then committing and delivering."},
+    {"name": "Deliver Results", "means": "Focus on key inputs and deliver on time, despite setbacks.", "questions": ["Tell me about a deadline that moved earlier.", "Tell me about taking on more when someone stepped back."], "lookFor": "Outcomes with numbers.", "story": "Migration milestones across LOBs: agents migrated, LOBs live, uptime and cost."},
+    {"name": "Strive to be Earth's Best Employer", "means": "Lead with empathy and help people grow.", "questions": ["Tell me how you handled a low performer.", "Tell me about going above and beyond for a team member."], "lookFor": "Empathy, inclusion and growth; asked more at senior and manager levels.", "story": "Supporting the team through cutover weekends, or upskilling contact-center engineers into GenAI."},
+    {"name": "Success and Scale Bring Broad Responsibility", "means": "Be humble and weigh second-order effects.", "questions": ["Tell me about a decision that affected your team or company.", "Tell me about a decision you regret."], "lookFor": "Weighing privacy, fairness and safety with humility.", "story": "Responsible AI in healthcare: PHI handling, hallucination guardrails and human review of claims decisions."}
+  ],
+  "tenets": [
+    {"name": "Exemplary practitioner", "means": "A hands-on role model for technical craft."},
+    {"name": "Technically fearless", "means": "Takes on the hardest problems and makes hard calls."},
+    {"name": "Lead with empathy", "means": "Respects others' needs and constraints."},
+    {"name": "Balanced and pragmatic", "means": "Weighs trade-offs and prefers practical over ideal."},
+    {"name": "Illuminate and clarify", "means": "Makes complex things understandable and brings clarity to ambiguity."},
+    {"name": "Flexible in approach", "means": "Adapts methods as circumstances change."},
+    {"name": "Respect what came before", "means": "Values existing systems and past decisions before replacing them; fits a legacy-telephony migration story."},
+    {"name": "Learn, educate, and advocate", "means": "Keeps learning, teaches others and champions good practice."},
+    {"name": "Have resounding impact", "means": "Goes after broad, lasting results."}
+  ],
+  "tenetsNote": "Amazon's page lists the tenet titles; the short meanings here are this hub's paraphrase.",
+  "design": {
+    "prompts": [
+      "Design a system that loses no data if an entire AWS Region fails.",
+      "Handle 10x traffic for a large retail site, or design a fulfilment system.",
+      "Design a real-time customer-support chat with durable transcripts, routing and hand-off to agents (close to your contact-center work).",
+      "Design an A/B experimentation platform.",
+      "Design a distributed cache or rate limiter.",
+      "Design a recommendation system with a latency budget.",
+      "Reverse design: walk through and harden a system you built (your Connect platform or GenAI agent platform).",
+      "Likely for you: a multi-tenant GenAI agent platform with RAG, guardrails, evaluation and cost controls for many lines of business."
+    ],
+    "steps": [
+      "Clarify requirements, success metrics and assumptions (about 5 minutes).",
+      "Rough scale numbers: requests per second, storage, concurrency, peak vs average.",
+      "API and data model.",
+      "High-level design with justified data-store choices.",
+      "Deep dive on bottlenecks and failure modes: redundancy, cells or multi-Region, circuit breakers, graceful degradation.",
+      "Operational excellence: alarms, dashboards, runbooks, safe deployment and rollback.",
+      "Security and compliance, then cost.",
+      "Wrap up against the goals, with risks and next steps; flag one-way vs two-way doors along the way."
+    ],
+    "criteria": "Interviewers look for structured reasoning out loud, explicit trade-offs, resilience, security-first thinking, cost awareness and, at principal level, business impact beyond one team. Leadership Principles are scored inside design rounds too."
+  },
+  "writing": [
+    "Working Backwards: a one-page press release and an FAQ of five pages or less, written before any budget or code.",
+    "Meetings start with silent reading of a six-page narrative; the most senior people speak last.",
+    "Practise: draft a one-page PR/FAQ for an AI-assisted member contact center on Connect and Bedrock, and a two-to-six-page design narrative for the Connect migration with the decision you are asking for."
+  ],
+  "roleExample": {
+    "title": "Principal, Senior Principal and Distinguished Engineer – AWS Agentic AI (posted 4 March 2026)",
+    "url": "https://www.amazon.jobs/en/jobs/3196031/principal-senior-principal-and-distinguished-engineer-aws-agentic-ai",
+    "note": "Focus areas include AgentCore, agent orchestration, evaluation, security and migration, which line up closely with your work. It may have closed; use it as a model of what AWS asks for."
+  },
+  "sources": [
+    {"title": "Amazon Leadership Principles", "url": "https://www.aboutamazon.com/md/about-us/leadership-principles"},
+    {"title": "What each Leadership Principle means in practice (Amazon)", "url": "https://www.aboutamazon.com/md/news/workplace/what-do-each-of-amazons-leadership-principles-really-mean"},
+    {"title": "What it's like to interview at Amazon", "url": "https://www.aboutamazon.com/working-at-amazon/whats-it-like-to-interview-at-amazon"},
+    {"title": "Bar Raisers: interview tips (Amazon)", "url": "https://www.aboutamazon.com/md/news/workplace/amazon-job-interview-questions-tips-bar-raisers"},
+    {"title": "Amazon interview guide", "url": "https://www.aboutamazon.com/md/news/workplace/amazon-interview-guide"},
+    {"title": "Interview mistakes to avoid (Amazon)", "url": "https://aboutamazon.com/news/workplace/amazon-jobs-interview-mistakes"},
+    {"title": "Principal Engineering Community tenets", "url": "https://www.amazon.jobs/content/en/teams/principal-engineering/tenets"},
+    {"title": "Working Backwards and PR/FAQ (Amazon)", "url": "https://aboutamazon.com/news/workplace/an-insider-look-at-amazons-culture-and-processes"},
+    {"title": "2017 letter to shareholders: six-page memos", "url": "https://aboutamazon.com/news/company-news/2017-letter-to-shareholders"},
+    {"title": "AWS Well-Architected pillars", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/definitions.html"},
+    {"title": "What is a Principal Engineer at Amazon? (The Pragmatic Engineer)", "url": "https://newsletter.pragmaticengineer.com/p/what-is-a-principal-engineer-at-amazon"},
+    {"title": "Amazon Leadership Principles guide (interviewing.io)", "url": "https://interviewing.io/guides/amazon-leadership-principles"},
+    {"title": "Amazon Leadership Principles questions (IGotAnOffer)", "url": "https://igotanoffer.com/en/advice/amazon-leadership-principles"},
+    {"title": "Amazon system design interview (IGotAnOffer)", "url": "https://igotanoffer.com/en/advice/amazon-system-design-interview"}
+  ]
+}

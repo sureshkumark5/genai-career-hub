@@ -1,0 +1,94 @@
+{
+  "lastReviewed": "2026-12-27",
+  "intro": "Three areas to be very strong in: Amazon Connect, the core AWS services around it, and GenAI on AWS. Each area lists what principal-level strength looks like, free official resources that were opened and checked, and hands-on projects tied to a health-payer contact center. The competencies and projects are this hub's own suggestions; the resources are official pages.",
+  "areas": [
+    {
+      "id": "connect",
+      "name": "Amazon Connect (Connect Customer)",
+      "summary": "AWS now calls the product Amazon Connect Customer in its docs. Older blogs, workshops and badges still say Amazon Connect.",
+      "competencies": [
+        "Instance strategy: defend single vs multi-instance and per-LOB tenancy, service quotas, Global Resiliency pairing and traffic distribution groups, and tested failover runbooks.",
+        "Flows as code: flow and module standards, versioning, error handling and CI/CD promotion from dev to prod.",
+        "Routing at scale: routing profiles, queues, proficiency or step-based routing and hours overrides for 50+ LOBs without an explosion of queues.",
+        "Integration discipline: Lambda limits and timeouts in flows, PHI-minimal payloads, and when to use a deterministic flow vs an orchestrator AI agent with MCP tools and Escalate/Complete hand-back.",
+        "Contact data plane: contact records, agent events, conversational analytics with redaction, the data lake and the KPI model leadership uses.",
+        "Security and compliance: least-privilege security profiles, SSO, KMS, fraud controls and AWS load-test policy, framed for HIPAA.",
+        "Newer modules: where Customer Profiles, Cases, outbound campaigns and agent workspace guides replace legacy CTI and CRM pieces."
+      ],
+      "resources": [
+        {"title": "What is Connect Customer? (admin guide)", "url": "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html", "type": "Docs", "free": true, "why": "The canonical reference for the current name and feature set."},
+        {"title": "Architectural guidance for Connect Customer", "url": "https://docs.aws.amazon.com/en_us/connect/latest/adminguide/architecture-guidance.html", "type": "Docs", "free": true, "why": "Official Well-Architected-style guidance: instance strategy, security, reliability, performance and cost."},
+        {"title": "Strategies for migrating your contact center to Connect Customer", "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-migration-connect/introduction.html", "type": "Docs", "free": true, "why": "Phased migration workstreams, pilots, number porting and go-live checklists; maps to a 50+ LOB programme."},
+        {"title": "AWS Workshops: Amazon Connect", "url": "https://workshops.aws/card/Amazon%20Connect", "type": "Workshop", "free": true, "why": "About 25 workshops, including Global Resiliency, flow deployment, Customer Profiles, Contact Lens and Lex. You pay for AWS usage in your own account."},
+        {"title": "Free sandbox environments for Connect Customer on AWS Builder Center", "url": "https://aws.amazon.com/blogs/contact-center/free-sandbox-environments-for-amazon-connect-customer-on-aws-builder-center/", "type": "Hands-on", "free": true, "why": "Pre-provisioned 8-hour sandboxes with no AWS account or card; one per week."},
+        {"title": "Amazon Connect specialty training badges", "url": "https://aws.amazon.com/blogs/contact-center/elevate-your-amazon-connect-skills-with-specialty-training-badges", "type": "Badge", "free": true, "why": "The badge track: Fundamentals, AI Fundamentals, Developer and Communications Specialist."},
+        {"title": "Use agentic self-service in Connect Customer", "url": "https://docs.aws.amazon.com/connect/latest/adminguide/agentic-self-service.html", "type": "Docs", "free": true, "why": "Orchestration AI agents, MCP tools to back-end systems, and the Complete/Escalate hand-back to the flow."},
+        {"title": "Set up Connect Customer Global Resiliency", "url": "https://docs.aws.amazon.com/connect/latest/adminguide/setup-connect-global-resiliency.html", "type": "Docs", "free": true, "why": "Region pairs and traffic distribution groups that shift voice traffic and agents in 10% steps."},
+        {"title": "AWS Contact Center blog", "url": "https://aws.amazon.com/blogs/contact-center/", "type": "Blog", "free": true, "why": "The running stream of launches and patterns; skim weekly."}
+      ],
+      "projects": [
+        "Member self-service agent: an orchestrator AI agent with MCP tools for eligibility and claim status, authentication in the flow first, escalation to a queue with a Customer Profiles summary, and redaction on.",
+        "Multi-LOB flow factory: flow modules plus an infrastructure-as-code pipeline that stamps out LOB flows, queues and hours from a config file; add a Global Resiliency 50/50 drill in a sandbox.",
+        "Prior-auth status callback campaign: an outbound campaign with consent checks, Cases created on failure, and a post-contact analytics dashboard."
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "Core AWS services",
+      "summary": "The services a contact-center and GenAI architect must know deeply: identity, networking, serverless, events, data, observability and the Well-Architected Framework.",
+      "competencies": [
+        "Multi-account and identity: Organizations, OUs, SCPs, IAM Identity Center permission sets and cross-account roles for Connect, Lambda and Bedrock; least privilege and break-glass access.",
+        "Private networking: VPC endpoints and PrivateLink for Bedrock, S3, DynamoDB and flow Lambdas; egress control, DNS, and when Direct Connect matters for the agent desktop.",
+        "Event-driven patterns: EventBridge vs SQS vs SNS vs Kinesis (ordering, fan-out, replay, throughput); Step Functions for long-running member journeys; idempotency and DLQs everywhere.",
+        "Resilience engineering: timeouts, retries with jitter, load shedding, cells and multi-Region designs, DynamoDB global tables, and game days.",
+        "Data protection: KMS key hierarchy and grants, S3 Object Lock and retention for recordings and transcripts, PHI tagging and data perimeters.",
+        "Observability: CloudWatch metrics, logs and alarms, X-Ray or OpenTelemetry tracing from Connect through Lambda to back ends, and SLOs per LOB.",
+        "Governance: runs Well-Architected reviews, tracks risks to closure and writes costed architecture decision records."
+      ],
+      "resources": [
+        {"title": "AWS Well-Architected Framework", "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html", "type": "Docs", "free": true, "why": "The shared vocabulary for every design review and principal interview answer."},
+        {"title": "AWS Well-Architected Labs", "url": "https://wellarchitectedlabs.com/", "type": "Hands-on", "free": true, "why": "Pillar-by-pillar labs."},
+        {"title": "Amazon Builders' Library (on AWS Builder Center)", "url": "https://builder.aws.com/learn/topics/builders-library", "type": "Articles", "free": true, "why": "Amazon's own distributed-systems practice: retries with jitter, health checks, fairness and isolation."},
+        {"title": "AWS Security Reference Architecture", "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/welcome.html", "type": "Docs", "free": true, "why": "The multi-account Organizations, SCP and security-tooling blueprint an enterprise architect should know cold."},
+        {"title": "Prepare for your AWS Certification exam", "url": "https://aws.amazon.com/certification/certification-prep", "type": "Course", "free": true, "why": "Free official practice question sets and exam prep courses; full practice exams need a subscription."},
+        {"title": "Serverless Land: EventBridge to Step Functions pattern", "url": "https://serverlessland.com/patterns/eventbridge-sfn", "type": "Patterns", "free": true, "why": "Deployable infrastructure-as-code patterns for events, workflows and queues."},
+        {"title": "AWS Builder Center workshops", "url": "https://builder.aws.com/workshops", "type": "Workshop", "free": true, "why": "Where AWS hosts workshops in 2026; search for PrivateLink, VPC Lattice and Transit Gateway."}
+      ],
+      "projects": [
+        "Contact event backbone: Connect contact and agent events to Kinesis, an EventBridge bus and a Step Functions grievance-intake workflow into DynamoDB, with DLQs, tracing and an SLO dashboard.",
+        "PHI-safe integration layer: a private API Gateway and Lambda behind VPC endpoints for claims and eligibility lookups, customer-managed KMS keys, an SCP data perimeter and a Well-Architected review.",
+        "Multi-Region game day: fail over a Connect, Lambda and DynamoDB global table stack and measure recovery time."
+      ]
+    },
+    {
+      "id": "genai",
+      "name": "GenAI on AWS",
+      "summary": "Amazon Bedrock, Bedrock AgentCore, Strands Agents and MCP, plus the governance a regulated payer needs.",
+      "competencies": [
+        "Model portfolio: pick models per use case on evidence (Bedrock evaluations and LLM-as-judge suites); manage cost and latency with prompt caching, routing and batch; track per-LOB token budgets.",
+        "Retrieval: Knowledge Bases for policy and benefit documents with chunking, metadata filters by plan or LOB, freshness and citations; show grounding metrics.",
+        "Layered guardrails: Bedrock Guardrails, AgentCore Policy (Cedar) and IAM together; explain why prompts alone are not a control.",
+        "Agent platform: AgentCore Runtime, Gateway, Identity, Memory and Observability as the shared CoE platform, with tools exposed as MCP and isolation per LOB.",
+        "Framework fluency: Strands agent loop and multi-agent patterns, MCP spec details (auth, elicitation, untrusted tool descriptions), and how Connect AI agents relate to a custom AgentCore agent.",
+        "Responsible AI: Generative AI Lens reviews, audit trails, human-in-the-loop for adverse decisions, and model-risk documentation.",
+        "LLMOps: golden datasets, regression evals in CI, traces, and incident playbooks for hallucination or tool misuse."
+      ],
+      "resources": [
+        {"title": "Amazon Bedrock User Guide", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html", "type": "Docs", "free": true, "why": "Current API surface (Converse, InvokeModel), models, Knowledge Bases, Guardrails and evaluations."},
+        {"title": "Prompt caching in Amazon Bedrock", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html", "type": "Docs", "free": true, "why": "Cache points, TTLs and token accounting; a frequent cost question in interviews and the exam."},
+        {"title": "Amazon Bedrock AgentCore Developer Guide", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html", "type": "Docs", "free": true, "why": "Runtime, Gateway, Identity, Memory, Policy, Evaluations, Observability and Registry."},
+        {"title": "AgentCore samples (GitHub)", "url": "https://github.com/awslabs/amazon-bedrock-agentcore-samples", "type": "Hands-on", "free": true, "why": "Getting started, per-feature deep dives, end-to-end apps and IaC."},
+        {"title": "Amazon Bedrock Workshop (GitHub)", "url": "https://github.com/aws-samples/amazon-bedrock-workshop", "type": "Workshop", "free": true, "why": "Modules on inference APIs, Knowledge Bases, customization and agents."},
+        {"title": "Generative AI Lens (Well-Architected)", "url": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html", "type": "Docs", "free": true, "why": "Pillar-by-pillar GenAI practices you can import into the Well-Architected Tool."},
+        {"title": "Strands Agents docs", "url": "https://strandsagents.com/docs/", "type": "Docs", "free": true, "why": "The AWS open-source agent SDK: agent loop, tools, MCP and multi-agent patterns."},
+        {"title": "MCP specification", "url": "https://modelcontextprotocol.io/specification/latest", "type": "Docs", "free": true, "why": "Hosts, clients, servers, tools, authorization and security principles (current spec 2026-07-28)."},
+        {"title": "Anthropic Academy: Claude with Amazon Bedrock", "url": "https://anthropic.skilljar.com/claude-in-amazon-bedrock", "type": "Course", "free": true, "why": "Claude on Bedrock with boto3: evals, tool use, RAG, caching, MCP and agents."}
+      ],
+      "projects": [
+        "Benefits and claims MCP gateway: wrap eligibility, claim-status and prior-auth lookups (mock data) as Lambda targets behind AgentCore Gateway, add Cedar policies, and call it from both a Strands agent and a Connect AI agent.",
+        "Grounded agent assist: a Knowledge Base over plan documents with metadata filters by plan, Guardrails with PII redaction and grounding checks, prompt caching, and a 100-question golden set measuring accuracy and cost per contact.",
+        "Post-call QA pipeline: transcripts to Step Functions to a Bedrock model for summary, disposition and grievance flags, scored with an evaluation rubric and reviewed with the Generative AI Lens."
+      ]
+    }
+  ]
+}

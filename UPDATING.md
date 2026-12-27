@@ -22,6 +22,7 @@ Only include items you opened and verified on a primary or reputable source. Nev
 - `data/interview.json`: add or refine questions and use-case designs when a launch changes a recommended architecture (for example a preview going GA); add interview videos the owner shares; set `lastReviewed`.
 - `data/sysdesign.json`: update a topic when a launch or limit change alters its enterprise angle (for example a preview going GA or a quota change); link only pages you opened; set `lastReviewed`.
 - `data/roadmap.json`: adjust goals when a change affects the plan (for example a beta window closing); set `lastReviewed`.
+- `data/skills.json`, `data/certplans.json`, `data/practice.json`, `data/amazon.json`, `data/ailabs.json`: review monthly rather than weekly. Update a fact only when a source you opened confirms it; set `lastReviewed`. Practice questions must be original, each backed by an AWS docs page; never copy exam dumps. AI-lab openings change daily, so describe role families and date anything you saw.
 - Keep entries newest first. Keep the archive; do not delete old weeks.
 
 ## 3. Validate and publish

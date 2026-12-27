@@ -3,7 +3,7 @@
   "use strict";
 
   const DATA = {};
-  const FILES = ["updates", "certifications", "techstack", "roadmap", "playbook", "sysdesign", "interview"];
+  const FILES = ["updates", "certifications", "techstack", "roadmap", "playbook", "sysdesign", "interview", "skills", "certplans", "practice", "amazon", "ailabs"];
   const view = document.getElementById("view");
   let scrollTarget = null;
 
@@ -14,7 +14,7 @@
       for (const [k, v] of Object.entries(attrs)) {
         if (v === null || v === undefined || v === false) continue;
         if (k === "class") node.className = v;
-        else if (k === "href") { const u = safeUrl(v); if (u) node.setAttribute("href", u); }
+        else if (k === "href") { const h = String(v); const u = /^#[a-z0-9-]+$/.test(h) ? h : safeUrl(h); if (u) node.setAttribute("href", u); }
         else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2), v);
         else node.setAttribute(k, v === true ? "" : String(v));
       }
@@ -276,7 +276,7 @@
     function seeAlso(id) {
       const a = document.createElement("a");
       a.href = "#interview";
-      a.textContent = "Design " + id + " on Interview prep";
+      a.textContent = "Design " + id + " on GenAI interview prep";
       a.addEventListener("click", () => { scrollTarget = "design-" + id; });
       return el("p", { class: "meta" }, "Worked answer: ", a);
     }
@@ -379,6 +379,177 @@
     ];
   }
 
+
+  // ---------- track views ----------
+  function resourceList(items) {
+    return el("ul", { class: "list res-list" }, (items || []).map(r =>
+      el("li", null, link(r.url, r.title), r.type ? el("span", { class: "badge quiet", style: "margin-left:6px" }, r.type) : null,
+        r.why ? el("div", { class: "meta" }, r.why) : null)));
+  }
+
+  function viewSkills() {
+    const s = DATA.skills;
+    return [
+      el("h2", null, "Skills map"),
+      el("p", { class: "lead" }, s.intro + " Reviewed " + s.lastReviewed + "."),
+      el("div", { class: "chips" }, (s.areas || []).map(a => {
+        const b = el("a", { class: "badge", href: "#skills" }, a.name);
+        b.addEventListener("click", ev => { ev.preventDefault(); const t = document.getElementById("area-" + a.id); if (t) t.scrollIntoView(); });
+        return b;
+      })),
+      (s.areas || []).map(a => el("section", { class: "card area", id: "area-" + a.id },
+        el("h2", null, a.name),
+        el("p", { class: "lead", style: "margin-bottom:12px" }, a.summary),
+        el("div", { class: "design-cols" },
+          el("div", null, el("strong", null, "What strong looks like at principal level"),
+            el("ul", { class: "list" }, (a.competencies || []).map(c => el("li", null, c)))),
+          el("div", null, el("strong", null, "Learn from (official, free unless noted)"), resourceList(a.resources))),
+        el("div", { class: "callout", style: "margin:14px 0 0" }, el("strong", null, "Build it: projects for a health-payer contact center"),
+          el("ul", { class: "list" }, (a.projects || []).map(x => el("li", null, x))))
+      ))
+    ];
+  }
+
+  function viewCertPlans() {
+    const c = DATA.certplans;
+    return [
+      el("h2", null, "Certification study plans"),
+      el("p", { class: "lead" }, c.intro + " Reviewed " + c.lastReviewed + "."),
+      (c.plans || []).map(p => el("article", { class: "card plan", id: "plan-" + p.id },
+        el("span", { class: "badge quiet" }, p.code),
+        el("h2", { style: "margin-top:6px" }, p.name),
+        el("p", { class: "meta" }, p.status),
+        p.assumption ? el("div", { class: "callout warn-callout" }, el("strong", null, "What we assumed"), p.assumption) : null,
+        el("ul", { class: "list" }, (p.facts || []).map(f => el("li", null, f))),
+        (p.domains || []).length ? el("div", { class: "domains" },
+          el("strong", null, "Exam domains"),
+          p.domains.map(d => el("div", { class: "domain" },
+            el("div", { class: "domain-head" }, el("span", null, d.name), el("span", { class: "meta" }, d.weight + "%")),
+            el("div", { class: "bar", "aria-hidden": "true" }, el("span", { style: "width:" + Math.min(100, d.weight * 3) + "%" })),
+            el("div", { class: "meta" }, d.covers)))) : null,
+        (p.weeks || []).length ? el("div", null, el("strong", null, p.id === "aip-c01" ? "Suggested 9-week plan (about 8 to 10 hours a week)" : "Steps"),
+          el("div", { class: "layers", style: "margin-top:8px" }, p.weeks.map((w, i) =>
+            el("div", { class: "layer" }, el("span", { class: "num" }, String(i + 1)), el("div", null, el("strong", null, w.when), el("div", { class: "meta" }, w.what)))))) : null,
+        el("p", { style: "margin-top:12px" }, el("strong", null, "Sources and resources")),
+        resourceList(p.resources),
+        p.note ? el("p", { class: "meta" }, p.note) : null,
+        p.id === "aip-c01" ? el("p", null, el("a", { href: "#practice" }, "Try the 30 practice questions →")) : null
+      ))
+    ];
+  }
+
+  function viewPractice() {
+    const d = DATA.practice;
+    const qs = d.questions || [];
+    const doms = ["All"].concat([...new Set(qs.map(q => q.domain))]);
+    const keyOf = q => "pq:" + q.id;
+    const list = el("div", { class: "qa-list" });
+    const progress = el("p", { class: "meta sd-progress" });
+    const bar = el("div", { class: "filters", role: "group", "aria-label": "Filter by exam domain" });
+    function count() { progress.textContent = qs.filter(q => store(keyOf(q))).length + " of " + qs.length + " answered correctly (saved in this browser)"; }
+    function card(q) {
+      const done = !!store(keyOf(q));
+      const box = el("input", { type: "checkbox", "aria-label": "Mark question " + q.id + " as answered correctly" });
+      box.checked = done;
+      const c = el("article", { class: "card" + (done ? " is-done" : "") },
+        el("span", { class: "badge" }, q.domain), el("span", { class: "badge quiet" }, q.type === "multi" ? "Choose two" : "Choose one"),
+        el("p", { style: "font-weight:600" }, q.q),
+        el("ul", { class: "options" }, (q.options || []).map(o => el("li", null, o))),
+        el("details", { class: "answer" }, el("summary", null, "Show answer"),
+          el("p", null, el("strong", null, "Answer: " + (q.answer || []).join(", ") + ". "), q.why),
+          el("p", { class: "meta" }, link(q.source, "Source: " + hostOf(q.source))))
+      );
+      box.addEventListener("change", () => { store(keyOf(q), box.checked); c.classList.toggle("is-done", box.checked); count(); });
+      c.append(el("label", { class: "done-toggle" }, box, "Got it right"));
+      return c;
+    }
+    function apply(i) {
+      [...bar.children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+      list.replaceChildren(...qs.filter(q => i === 0 || q.domain === doms[i]).map(card));
+    }
+    doms.forEach((x, i) => bar.append(el("button", { type: "button", onclick: () => apply(i) }, x)));
+    apply(0); count();
+    return [
+      el("h2", null, "AIP-C01 practice questions"),
+      el("p", { class: "lead" }, d.intro + " Reviewed " + d.lastReviewed + "."),
+      bar, progress, list,
+      el("h2", { style: "margin-top:28px" }, "How others prepared"),
+      el("p", { class: "lead" }, "Public write-ups from people who passed. Topics and approach only; none of these share exam questions."),
+      el("ul", { class: "list" }, (d.studySources || []).map(x => el("li", null, link(x.url, x.title), " · " + x.author, el("div", { class: "meta" }, x.takeaway))))
+    ];
+  }
+
+  function viewAmazon() {
+    const a = DATA.amazon;
+    const lps = a.principles || [];
+    const keyOf = p => "lp:" + p.name;
+    const progress = el("p", { class: "meta sd-progress" });
+    function count() { progress.textContent = lps.filter(p => store(keyOf(p))).length + " of " + lps.length + " principles with two stories ready (saved in this browser)"; }
+    function lpCard(p, i) {
+      const done = !!store(keyOf(p));
+      const box = el("input", { type: "checkbox", "aria-label": "Two stories ready for " + p.name });
+      box.checked = done;
+      const c = el("details", { class: "card qa" + (done ? " is-done" : "") },
+        el("summary", null, el("span", { class: "badge" }, String(i + 1)), el("span", { class: "qa-q" }, p.name + ": " + p.means)),
+        el("strong", null, "Questions you may get"),
+        el("ul", { class: "list" }, (p.questions || []).map(q => el("li", null, q))),
+        el("p", null, el("strong", null, "What interviewers look for: "), p.lookFor),
+        el("p", null, el("strong", null, "A story from your work: "), p.story)
+      );
+      box.addEventListener("change", () => { store(keyOf(p), box.checked); c.classList.toggle("is-done", box.checked); count(); });
+      c.append(el("label", { class: "done-toggle" }, box, "Two stories ready"));
+      return c;
+    }
+    const nodes = [
+      el("h2", null, "Amazon Principal and Senior Principal prep"),
+      el("p", { class: "lead" }, a.intro + " Reviewed " + a.lastReviewed + "."),
+      el("div", { class: "design-cols" },
+        el("div", { class: "card" }, el("h3", null, "How to answer"), el("ul", { class: "list" }, (a.howToAnswer || []).map(x => el("li", null, x)))),
+        el("div", { class: "card" }, el("h3", null, "What the loop looks like"), el("ul", { class: "list" }, (a.process || []).map(x => el("li", null, x))))),
+      el("h2", { style: "margin-top:28px" }, "The 16 Leadership Principles"),
+      el("p", { class: "lead" }, "Meanings are short paraphrases; read the official wording on Amazon's page in Sources below."),
+      progress,
+      el("div", { class: "qa-list" }, lps.map(lpCard)),
+      el("h2", { style: "margin-top:28px" }, "Principal Engineering tenets"),
+      el("p", { class: "lead" }, a.tenetsNote),
+      el("div", { class: "grid" }, (a.tenets || []).map(t => el("div", { class: "card" }, el("h3", null, t.name), el("p", { class: "meta" }, t.means)))),
+      el("h2", { style: "margin-top:28px" }, "System design at principal level"),
+      el("div", { class: "design-cols" },
+        el("div", { class: "card" }, el("h3", null, "Prompts reported in public sources"), el("ul", { class: "list" }, (a.design.prompts || []).map(x => el("li", null, x)))),
+        el("div", { class: "card" }, el("h3", null, "How to structure the answer"), el("ol", { class: "list" }, (a.design.steps || []).map(x => el("li", null, x))))),
+      el("div", { class: "callout", style: "margin-top:14px" }, el("strong", null, "How it is judged"), a.design.criteria),
+      el("p", null, "Practise the same designs with a contact-center twist on ", el("a", { href: "#sysdesign" }, "System design"), "."),
+      el("h2", { style: "margin-top:28px" }, "Writing: Working Backwards and narratives"),
+      el("ul", { class: "list" }, (a.writing || []).map(x => el("li", null, x))),
+      a.roleExample ? el("div", { class: "card", style: "margin-top:16px" }, el("span", { class: "badge quiet" }, "Example posting"),
+        el("h3", { style: "margin-top:6px" }, link(a.roleExample.url, a.roleExample.title)), el("p", { class: "meta" }, a.roleExample.note)) : null,
+      el("h2", { style: "margin-top:28px" }, "Sources"),
+      resourceList(a.sources)
+    ];
+    count();
+    return nodes;
+  }
+
+  function viewAilabs() {
+    const d = DATA.ailabs;
+    return [
+      el("h2", null, "AI labs hiring in India"),
+      el("p", { class: "lead" }, d.intro + " Reviewed " + d.lastReviewed + "."),
+      el("h3", null, "Roles that fit your background"),
+      el("ol", { class: "list" }, (d.fit || []).map(f => el("li", null, el("strong", null, f.role + ": "), f.why))),
+      el("div", { class: "callout", style: "margin-top:14px" }, el("strong", null, "Gap to close"), d.gap),
+      el("h2", null, "Who hires in India"),
+      el("div", { class: "grid" }, (d.companies || []).map(c => el("article", { class: "card" },
+        el("h3", null, c.name),
+        el("p", { class: "meta" }, c.where),
+        el("p", null, c.roles),
+        el("p", { class: "meta" }, link(c.url, "Source: " + hostOf(c.url)), " · ", link(c.careers, "Careers page"))))),
+      el("h2", { style: "margin-top:28px" }, "What their interviews look like"),
+      (d.interviews || []).map(x => el("div", { class: "card", style: "margin-bottom:12px" }, el("h3", null, x.company), el("p", null, x.summary), el("p", { class: "meta" }, link(x.url, "Source: " + hostOf(x.url))))),
+      d.notes ? el("p", { class: "meta" }, d.notes) : null
+    ];
+  }
+
   function viewArchive() {
     const entries = DATA.updates.entries || [];
     return [
@@ -395,14 +566,37 @@
     ];
   }
 
-  const VIEWS = { week: viewWeek, career: viewCareer, certs: viewCerts, radar: viewRadar, playbook: viewPlaybook, sysdesign: viewSysdesign, interview: viewInterview, archive: viewArchive };
+  const VIEWS = {
+    week: viewWeek, skills: viewSkills, radar: viewRadar, playbook: viewPlaybook, sysdesign: viewSysdesign,
+    certs: viewCerts, certplans: viewCertPlans, practice: viewPractice,
+    career: viewCareer, amazon: viewAmazon, interview: viewInterview, ailabs: viewAilabs, archive: viewArchive
+  };
+  const TRACKS = {
+    week: [["week", "This week"]],
+    skills: [["skills", "Skills map"], ["radar", "Tech radar"], ["playbook", "Playbook"], ["sysdesign", "System design"]],
+    certs: [["certs", "All certifications"], ["certplans", "Study plans"], ["practice", "Practice questions"]],
+    career: [["career", "Career plan"], ["amazon", "Amazon prep"], ["interview", "GenAI interview prep"], ["ailabs", "AI labs in India"]],
+    archive: [["archive", "Archive"]]
+  };
+  function trackOf(name) { return Object.keys(TRACKS).find(t => TRACKS[t].some(([v]) => v === name)) || "week"; }
+  const subnav = document.getElementById("subnav");
 
   function route() {
     const key = (location.hash || "#week").slice(1);
     const name = VIEWS[key] ? key : "week";
+    const track = trackOf(name);
     document.querySelectorAll(".tabs a").forEach(a => {
-      if (a.dataset.tab === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      if (a.dataset.track === track) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    const subs = TRACKS[track];
+    if (subnav) {
+      subnav.hidden = subs.length < 2;
+      subnav.replaceChildren(...(subs.length < 2 ? [] : subs.map(([v, label]) => {
+        const a = el("a", { href: "#" + v }, label);
+        if (v === name) a.setAttribute("aria-current", "page");
+        return a;
+      })));
+    }
     view.replaceChildren(...VIEWS[name]().flat().filter(Boolean));
     const target = scrollTarget && document.getElementById(scrollTarget);
     scrollTarget = null;
