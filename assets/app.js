@@ -5,6 +5,7 @@
   const DATA = {};
   const FILES = ["updates", "certifications", "techstack", "roadmap", "playbook", "sysdesign", "interview"];
   const view = document.getElementById("view");
+  let scrollTarget = null;
 
   // ---------- helpers ----------
   function el(tag, attrs, ...children) {
@@ -61,7 +62,7 @@
         )
       )),
       top.length ? el("h2", { style: "margin-top:28px" }, "Top certification picks") : null,
-      el("div", { class: "grid" }, top.map(certCard))
+      top.length ? el("div", { class: "grid" }, top.map(certCard)) : null
     ];
   }
 
@@ -177,7 +178,7 @@
     const p = DATA.playbook;
     return [
       el("h2", null, "Enterprise GenAI playbook"),
-      el("p", { class: "lead" }, p.intro),
+      el("p", { class: "lead" }, p.intro + (p.lastReviewed ? " Reviewed " + p.lastReviewed + "." : "")),
       el("h3", null, "Reference architecture: six layers"),
       el("div", { class: "layers" }, (p.layers || []).map((l, i) =>
         el("div", { class: "layer" }, el("span", { class: "num" }, String(i + 1)), el("div", null, el("strong", null, l.name), el("div", { class: "meta" }, l.detail)))
@@ -276,6 +277,7 @@
       const a = document.createElement("a");
       a.href = "#interview";
       a.textContent = "Design " + id + " on Interview prep";
+      a.addEventListener("click", () => { scrollTarget = "design-" + id; });
       return el("p", { class: "meta" }, "Worked answer: ", a);
     }
 
@@ -309,7 +311,7 @@
     function qCard(q) {
       const key = "practiced:" + q.id;
       const done = !!store(key);
-      const box = el("input", { type: "checkbox", "aria-label": "Mark as practiced" });
+      const box = el("input", { type: "checkbox", "aria-label": "Mark " + q.q + " as practised" });
       box.checked = done;
       const card = el("details", { class: "card qa" + (done ? " is-done" : "") },
         el("summary", null,
@@ -320,7 +322,7 @@
           el("ul", { class: "list" }, q.followUps.map(f => el("li", null, f)))) : null
       );
       box.addEventListener("change", () => { store(key, box.checked); card.classList.toggle("is-done", box.checked); });
-      card.append(el("label", { class: "done-toggle" }, box, "Practiced aloud (saved in this browser)"));
+      card.append(el("label", { class: "done-toggle" }, box, "Practised aloud (saved in this browser)"));
       return card;
     }
     function apply(i) {
@@ -331,7 +333,7 @@
     apply(0);
 
     function design(x) {
-      return el("article", { class: "card design" },
+      return el("article", { class: "card design", id: "design-" + x.id },
         el("span", { class: "badge" }, "Design " + x.id),
         el("h3", { style: "margin-top:6px" }, x.title),
         el("p", { class: "prompt" }, el("strong", null, "Interview prompt: "), x.prompt),
@@ -402,7 +404,9 @@
       if (a.dataset.tab === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     view.replaceChildren(...VIEWS[name]().flat().filter(Boolean));
-    window.scrollTo(0, 0);
+    const target = scrollTarget && document.getElementById(scrollTarget);
+    scrollTarget = null;
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
   }
 
   Promise.all(FILES.map(f => fetch("data/" + f + ".json", { cache: "no-cache" }).then(r => {

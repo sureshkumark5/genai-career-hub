@@ -1,6 +1,55 @@
 {
   "entries": [
     {
+      "week": "2026-12-27",
+      "headline": "Quiet holiday week: Claude Sonnet 5.6 and Opus 5.6 reach AWS, Fable 5.2 gets EU-only cross-Region inference, Connect adds 50 voices, name-based Cases APIs and two-Region Customer Profiles, and Cloudflare shares lessons from AI-driven attacks; no AWS exam changes",
+      "items": [
+        {
+          "category": "Models",
+          "title": "Claude Sonnet 5.6 and Claude Opus 5.6 available on AWS",
+          "summary": "Posted 21 Dec: both models are offered through Amazon Bedrock and Claude Platform on AWS. AWS suggests a pattern where a larger model hands routine sub-tasks to Sonnet 5.6 to cut cost; Regions are on the Bedrock Regions page.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/"
+        },
+        {
+          "category": "Models",
+          "title": "Claude Fable 5.2 on Bedrock with EU cross-Region inference",
+          "summary": "Posted 23 Dec: EU inference profiles send requests only to EU Regions, which helps with European data residency. Mythos 5.2 is in the same post but limited to organisations approved through Anthropic's verification programs.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/"
+        },
+        {
+          "category": "Contact center",
+          "title": "Connect Customer adds 50 voices for agentic self-service",
+          "summary": "Posted 21 Dec: 50 new voices across 36 existing locales, for more than 200 in total, including Indian languages such as Tamil, Telugu, Kannada and Marathi. Four new locales (Catalan, Basque, Galician, Cantonese) were added the same day.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-50-new-voices/"
+        },
+        {
+          "category": "Contact center",
+          "title": "Connect Cases APIs accept names and reference IDs",
+          "summary": "Posted 21 Dec: more than 20 Cases APIs can refer to fields, templates, layouts and rules by name, and to cases by reference ID, so integrations skip the ID lookups. GetCase now returns all fields by default; existing integrations keep working.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-simplifies-cases-apis"
+        },
+        {
+          "category": "Contact center",
+          "title": "Customer Profiles now supports Global Resiliency",
+          "summary": "Posted 21 Dec: profile configuration, calculated attributes and layouts copy to the replica Region, and profile data replicates both ways for active/active or active/standby. Only the N. Virginia and Oregon pair; enabled through your AWS account team.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/connect-profiles-global-resiliency/"
+        },
+        {
+          "category": "Security",
+          "title": "Cloudflare: lessons from defending against AI-driven attacks",
+          "summary": "Published 22 Dec: Cloudflare saw several groups using agentic offensive frameworks by early December. One intrusion went through PR preview URLs, an unprotected default domain and an unrevoked API token. Advice: managed WAF rules in blocking mode, identity checks in front of non-production sites, per-token rate limits.",
+          "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+        },
+        {
+          "category": "Certification",
+          "title": "No AWS AI exam or price changes",
+          "summary": "No new, retired or repriced AWS AI certifications found for 20 to 27 Dec. MLA-C02 remains in beta and the AI Business Strategist (AIB-C01) remains in beta.",
+          "url": "https://aws.amazon.com/certification/coming-soon/"
+        }
+      ],
+      "careerAction": "This week: price Blueprint A on Bedrock two ways, Opus 5.6 for every turn versus Opus 5.6 planning with Sonnet 5.6 handling routine tool calls, and add Customer Profiles replication to your two-Region resilience design (practice problem P17). Both give you concrete numbers and a fresh resilience story for principal-level interviews."
+    },
+    {
       "week": "2026-12-21",
       "headline": "Short, quiet window since 19 Dec: Connect extends answering machine detection to agent outbound calls, AWS WAF now blocks AI offensive-agent infrastructure, Bedrock costs can be split by model in Cost Categories, and the next MCP spec slips to March 2027; no AWS exam changes",
       "items": [

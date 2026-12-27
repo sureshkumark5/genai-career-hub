@@ -38,13 +38,14 @@ h1 { margin: 2px 0 2px; font-size: 24px; line-height: 1.25; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 0; }
 .tabs a { padding: 10px 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; font-weight: 600; font-size: 15px; }
 .tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 main { padding-top: 24px; padding-bottom: 32px; }
 h2 { font-size: 21px; margin: 0 0 6px; }
 h3 { font-size: 17px; margin: 0 0 4px; }
 .lead { color: var(--muted); margin: 0 0 20px; max-width: 760px; }
 
-.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .card p { margin: 6px 0; }
 .card .meta { color: var(--muted); font-size: 14px; }
@@ -107,7 +108,8 @@ h3 { font-size: 17px; margin: 0 0 4px; }
 .qa[open] summary::before { content: "\2212"; }
 .qa-q { font-weight: 600; flex: 1 1 100%; padding-left: 16px; }
 .qa[open] summary { margin-bottom: 8px; }
-.design { margin-bottom: 18px; }
+.design { margin-bottom: 18px; scroll-margin-top: 140px; }
+@media (max-width: 640px) { .design { scroll-margin-top: 12px; } }
 .design .prompt { margin: 8px 0; }
 .arch { display: grid; gap: 6px; margin: 12px 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
 .lane { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; }

@@ -1,5 +1,5 @@
 {
-  "lastVerified": "2026-12-21",
+  "lastVerified": "2026-12-27",
   "rings": ["Adopt", "Trial", "Assess", "Hold"],
   "items": [
     {"name": "Amazon Bedrock", "area": "Models", "ring": "Adopt", "what": "Managed access to Claude, Nova, Llama, OpenAI and other models inside your AWS account.", "why": "Default model layer for PHI workloads; application inference profiles give per-LOB cost tracking.", "url": "https://aws.amazon.com/bedrock/"},
@@ -14,7 +14,7 @@
     {"name": "LangGraph", "area": "Agent SDK", "ring": "Trial", "what": "Graph-based orchestration with explicit state, checkpoints and human-in-the-loop interrupts.", "why": "When you need explicit control flow; runs on AgentCore Runtime.", "url": "https://www.langchain.com/langgraph"},
     {"name": "Automated Reasoning checks", "area": "Safety", "ring": "Trial", "what": "Formal verification of answers against written policies (Bedrock Guardrails).", "why": "Fits benefit and eligibility rules; does not stop prompt injection.", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-automated-reasoning-checks.html"},
     {"name": "Agentic CX designer (NLX)", "area": "Contact center", "ring": "Trial", "what": "No-code canvas blending agentic and deterministic self-service in Connect Customer.", "why": "Could speed LOB self-service builds; in preview.", "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-connect-customer-agentic-cx-preview/"},
-    {"name": "Presidio", "area": "Safety", "ring": "Trial", "what": "Open-source PII detection and masking with custom recognizers.", "why": "Pre-LLM masking with member ID, NPI and claim-number recognizers.", "url": "https://microsoft.github.io/presidio/"},
+    {"name": "Presidio", "area": "Safety", "ring": "Trial", "what": "Open-source PII detection and masking with custom recognizers.", "why": "Pre-LLM masking with member ID, NPI and claim-number recognizers.", "url": "https://presidio.dataprivacystack.org/"},
     {"name": "Langfuse / Arize Phoenix", "area": "Observability", "ring": "Trial", "what": "Trace exploration, prompt versions, datasets and LLM-judge evals.", "why": "Developer-facing debugging and eval loops.", "url": "https://langfuse.com/"},
     {"name": "Garak / PyRIT / AgentDojo", "area": "Security", "ring": "Trial", "what": "Automated red-team suites for LLMs and agents.", "why": "Continuous security testing in CI.", "url": "https://github.com/NVIDIA/garak"},
     {"name": "AgentCore Web Search / Web Answer", "area": "Agent platform", "ring": "Trial", "what": "Managed web search (InvokeWebSearch API or Gateway tool) and cited web answers over MCP.", "why": "Grounding on public sources without a third-party search key; USD 7 per 1,000 queries, Web Answer us-east-1 only.", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-web-search-api/"},
