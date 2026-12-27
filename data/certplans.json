@@ -1,0 +1,96 @@
+{
+  "lastReviewed": "2026-12-27",
+  "intro": "Your three target credentials: the AWS GenAI developer professional exam, the AWS Partner FDE credential, and Anthropic's Claude Certified Architect. Facts come from the official pages linked on each plan; study plans are this hub's suggestions.",
+  "plans": [
+    {
+      "id": "aip-c01",
+      "name": "AWS Certified Generative AI Developer – Professional",
+      "code": "AIP-C01",
+      "status": "Your first target. Standard exam open since March 2026.",
+      "facts": [
+        "75 questions (65 scored, 10 unscored), 180 minutes, USD 300",
+        "Passing score 750 on a 100–1,000 scale; overall pass, no penalty for guessing",
+        "Multiple choice and multiple response; Pearson VUE test centre or online",
+        "Target candidate: 2+ years building production apps on AWS plus 1+ year hands-on GenAI; model training is out of scope"
+      ],
+      "domains": [
+        {"name": "D1 Foundation model integration, data management and compliance", "weight": 31, "covers": "Architecture and model selection, switching models without code changes, data pipelines, vector stores and retrieval (chunking, embeddings, hybrid search, reranking), prompt management and governance."},
+        {"name": "D2 Implementation and integration", "weight": 26, "covers": "Agents (Strands, MCP servers, Step Functions, human-in-the-loop), deployment choices (on-demand, provisioned, SageMaker), enterprise integration and CI/CD, Bedrock sync, async and streaming APIs."},
+        {"name": "D3 AI safety, security and governance", "weight": 20, "covers": "Guardrails and prompt-injection defence, grounding, private networking and IAM, PII detection and masking, lineage, audit and responsible AI."},
+        {"name": "D4 Operational efficiency and optimization", "weight": 12, "covers": "Token cost levers (caching, tiering, provisioned throughput), latency and batch, CloudWatch GenAI metrics and invocation logs."},
+        {"name": "D5 Testing, validation and troubleshooting", "weight": 11, "covers": "Model and agent evaluations, LLM-as-a-judge, RAG metrics, A/B and canary tests, troubleshooting context, retrieval and integration errors."}
+      ],
+      "weeks": [
+        {"when": "Week 1", "what": "Read the exam guide and in-scope services list. Take the Official Pretest for a baseline. Refresh Bedrock models, Converse and streaming APIs, cross-Region inference."},
+        {"when": "Weeks 2–3 (D1)", "what": "Build a Knowledge Base RAG over contact-center SOPs on OpenSearch and on Aurora pgvector. Compare chunking, add hybrid search and reranking, Prompt Management and Guardrails."},
+        {"when": "Weeks 4–5 (D2)", "what": "Build an agent with Strands on AgentCore plus an MCP server on Lambda. Practise streaming and async SQS patterns and an EventBridge or Connect integration. Complete the free Agentic AI Demonstrated microcredential."},
+        {"when": "Week 6 (D3)", "what": "Guardrails in depth, PII handling with Comprehend and Macie, VPC endpoints, IAM, CloudTrail, model cards and prompt-injection defences."},
+        {"when": "Week 7 (D4 + D5)", "what": "Cost levers (caching, batch, provisioned throughput, model tiering), CloudWatch metrics, invocation logs, Bedrock evaluations, RAG metrics, troubleshooting."},
+        {"when": "Week 8", "what": "Official Practice Question Set and this hub's practice questions; re-study the weakest domain."},
+        {"when": "Week 9", "what": "A second full practice run, then book the exam. Aim for a steady 80%+ on practice sets first (this hub's threshold, not AWS's)."}
+      ],
+      "resources": [
+        {"title": "Official certification page", "url": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/"},
+        {"title": "Official exam guide", "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html"},
+        {"title": "Skill Builder exam prep plan", "url": "https://skillbuilder.aws/category/exam-prep/generative-ai-developer-professional-AIP-C01"},
+        {"title": "Official Pretest", "url": "https://skillbuilder.aws/learn/24FDAZ9UKG/official-pretest-aws-certified-generative-ai-developer--professional-aipc01--/JCUV59RE79"},
+        {"title": "AWS Agentic AI Demonstrated (free microcredential)", "url": "https://skillbuilder.aws/learn/GTGKXBWUGU/aws-agentic-ai-demonstrated/SJK9ZKVCYU"}
+      ],
+      "note": "Which Skill Builder prep items are free and which need a subscription could not be confirmed (the pages need sign-in); check before paying."
+    },
+    {
+      "id": "fde",
+      "name": "AWS Partner FDE (Forward Deployed Engineering) credential",
+      "code": "FDE Validated / FDE Advanced",
+      "status": "Assumed meaning of \"AWS FDE\"; please confirm. Free, in beta, for people at AWS Partners.",
+      "assumption": "No standard AWS exam uses an FDE code, so this plan assumes \"AWS FDE certification\" means the AWS Partner FDE credential that AWS launched for partners in 2026. It fits well: FDE Advanced requires AIP-C01, so your first two goals stack. If you meant a standard exam instead, the closest is AWS Certified Developer – Associate (being updated to a new version), which would also unlock FDE Validated.",
+      "facts": [
+        "AWS introduced partner-led Forward Deployed Engineering on 30 June 2026 and launched three FDE pathways (Ground, Orchestrate, Prove) on 1 October 2026",
+        "Free on AWS Skill Builder for people at AWS Partners; hands-on validation in AWS-provisioned environments",
+        "FDE Validated: an active AWS Associate or Professional certification plus the validation activities in at least one pathway",
+        "FDE Advanced: an active AWS Certified Generative AI Developer – Professional plus validation in all three pathways",
+        "Your Skill Builder login must be linked to your company's AWS Partner profile through your work email; Cognizant is an AWS Premier Tier Services Partner"
+      ],
+      "weeks": [
+        {"when": "Now", "what": "Link your Skill Builder account to Cognizant's AWS Partner profile with your work email, and open the FDE credential page to confirm current point rules."},
+        {"when": "If you already hold an Associate or Professional AWS cert", "what": "Start one FDE pathway now and aim for FDE Validated."},
+        {"when": "After AIP-C01", "what": "Complete all three pathways for FDE Advanced."}
+      ],
+      "resources": [
+        {"title": "Introducing Forward Deployed Engineering for partners (AWS blog, 30 June 2026)", "url": "https://aws.amazon.com/blogs/apn/introducing-forward-deployed-engineering-for-partners-winning-the-future-of-enterprise-ai/"},
+        {"title": "New FDE pathways for AWS Partners (AWS blog, 1 October 2026)", "url": "https://aws.amazon.com/blogs/apn/new-fde-pathways-for-aws-partners-get-ready-for-production-agentic-ai-delivery/"},
+        {"title": "Partner FDE credential on Skill Builder", "url": "https://skillbuilder.aws/certification/credential/partner-fde"},
+        {"title": "AWS FDE Competency for partners (AWS blog, 29 November 2026)", "url": "https://aws.amazon.com/blogs/apn/aws-forward-deployed-engineering-competency/"},
+        {"title": "AWS Certified Developer – Associate (the runner-up reading)", "url": "https://aws.amazon.com/certification/certified-developer-associate/"}
+      ],
+      "note": "Point totals and badge validity come from community posts, not AWS, so they are left out here; check the Skill Builder credential page after signing in."
+    },
+    {
+      "id": "claude-architect",
+      "name": "Claude Certified Architect – Foundations",
+      "code": "No official exam code published",
+      "status": "Real, and open only to people at Claude Partner Network companies. Cognizant is a Global Premier Partner.",
+      "facts": [
+        "Announced by Anthropic on 12 March 2026 as a technical exam for solution architects building production applications with Claude",
+        "Eligibility, from Anthropic's FAQ: certification is available to people at Claude Partner Network organizations, and registration needs a partner email address on a recognized company domain",
+        "USD 125 list price; Select, Preferred and Global Premier partners get 50% off",
+        "Proctored by Pearson (online or test centre), 120 minutes, passing score 720 of 1,000, English only, valid 12 months",
+        "Topics: Claude API, Claude Agent SDK, Claude Code and MCP",
+        "A higher Claude Certified Architect – Professional (USD 175) launched in July 2026; no prerequisite, so you can take it without Foundations"
+      ],
+      "weeks": [
+        {"when": "First", "what": "Register on the Anthropic partner academy with your Cognizant email to confirm your domain qualifies."},
+        {"when": "Two to three weeks", "what": "Complete the partner academy prep courses and the free Anthropic Academy courses on the Claude API, MCP and Bedrock."},
+        {"when": "Then", "what": "Book Foundations; consider Professional later, since it covers integration architecture, governance and evaluation for large enterprises."}
+      ],
+      "resources": [
+        {"title": "Claude Partner Network announcement (Anthropic, 12 March 2026)", "url": "https://www.anthropic.com/news/claude-partner-network"},
+        {"title": "Certification FAQ (Anthropic partner academy)", "url": "https://anthropic-partners.skilljar.com/page/faq-certifications"},
+        {"title": "Four role-based Claude certifications (claude.com)", "url": "https://claude.com/resources/articles/four-role-based-claude-certifications"},
+        {"title": "Credly badge: Claude Certified Architect – Foundations", "url": "https://www.credly.com/org/anthropic/badge/claude-certified-architect-foundations"},
+        {"title": "Cognizant and Anthropic expand partnership (Cognizant, 27 July 2026)", "url": "https://news.cognizant.com/2026-07-27-Cognizant-and-Anthropic-expand-partnership-to-embed-Claude-in-Cognizants-industry-platforms,-helping-clients-close-the-gap-between-AI-promise-and-business-outcomes"}
+      ],
+      "note": "The code CCAR-F and a 60-question count appear only on third-party sites. Whether your own Cognizant email can register is not confirmed."
+    }
+  ]
+}
