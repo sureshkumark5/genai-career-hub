@@ -2,7 +2,7 @@
   "entries": [
     {
       "week": "2026-12-28",
-      "headline": "Quiet holiday catch-up: OWASP AIVSS v1.0 gives agentic AI flaws a severity score beside CVSS, Quarkus MCP server CVEs land with no fix, Connect gains native voicemail, and OpenAI's cyber model reaches Bedrock for approved customers; no AWS exam changes beyond the MLA-C01 cut-off on 13 Jan",
+      "headline": "Quiet holiday catch-up: OWASP AIVSS v1.0 gives agentic AI flaws a severity score beside CVSS, three Quarkus MCP server CVEs land with no fix, Connect gains native voicemail, and OpenAI's cyber model reaches Bedrock for approved customers; no AWS exam changes beyond the MLA-C01 cut-off on 13 Jan",
       "items": [
         {
           "category": "Security",
@@ -12,14 +12,14 @@
         },
         {
           "category": "Security",
-          "title": "Two Quarkus MCP server CVEs with no fix yet",
-          "summary": "Red Hat published CVE-2026-157950 (8.8, High) on 24 Dec: predictable IDs for notification connections let an authenticated user read, change or stop other users' MCP notification streams. CVE-2026-157949 (6.5, Medium, 22-23 Dec) lets one client answer a server-initiated request meant for another. No fixed versions are listed; restrict who can connect and don't share one MCP server across untrusted tenants.",
-          "url": "https://cve.report/CVE-2026-157950"
+          "title": "Three Quarkus MCP server CVEs with no fix yet",
+          "summary": "Red Hat filed three flaws on 22-24 Dec. CVE-2026-157951 (High): the WebSocket transport at /mcp/ws doesn't check Origin or Host headers, so a malicious web page can connect to a local MCP server and call its tools. CVE-2026-157950 (8.8, High): predictable notification-connection IDs let an authenticated user read, change or stop other users' streams. CVE-2026-157949 (6.5, Medium): one client can answer a server-initiated request meant for another. No fixed versions are listed; drop the WebSocket add-on if unused, restrict who can connect and don't share one MCP server across untrusted tenants.",
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2605088"
         },
         {
           "category": "Contact center",
           "title": "Amazon Connect Customer adds native voicemail",
-          "summary": "Added to the docs on 18 Dec: a 'Transfer to voicemail' flow block records the caller and delivers the message to agents as a task, with optional transcript, PII redaction and sentiment from conversational analytics. Voicemail contacts aren't counted as abandoned and contact records carry a VoicemailInfo object. Billed as tasks plus analytics and recording storage. The same December notes add Live Screen Monitoring for supervisors (Windows client 4.0.0+).",
+          "summary": "In the December release notes (document history dated 18 Dec): a 'Transfer to voicemail' flow block records the caller and delivers the message to agents as a task, with optional transcript, PII redaction and sentiment from conversational analytics. Voicemail contacts aren't counted as abandoned and contact records carry a VoicemailInfo object. Billed as tasks plus analytics and recording storage. The same December notes add Live Screen Monitoring for supervisors (Windows client 4.0.0+).",
           "url": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-release-notes.html"
         },
         {
