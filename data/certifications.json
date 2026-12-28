@@ -1,5 +1,5 @@
 {
-  "lastVerified": "2026-12-27",
+  "lastVerified": "2026-12-28",
   "items": [
     {
       "id": "aws-aip-c01",
@@ -280,7 +280,7 @@
       "level": "Associate",
       "cost": "USD 75 (beta); MLA-C01 standard price USD 150",
       "free": false,
-      "status": "Beta since 29 September 2026; GA date TBD",
+      "status": "Beta since 29 September 2026; GA date TBD. MLA-C01 available in all languages through 13 January 2027",
       "fit": "Optional",
       "priority": 13,
       "why": "The refreshed associate exam now covers GenAI implementation (fine-tuning, RAG), agentic orchestration and more Bedrock. Useful if you want an associate-level ML credential, but AIP-C01 is the better fit for your CoE role.",

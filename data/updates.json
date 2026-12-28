@@ -1,6 +1,43 @@
 {
   "entries": [
     {
+      "week": "2026-12-28",
+      "headline": "Quiet holiday catch-up: OWASP AIVSS v1.0 gives agentic AI flaws a severity score beside CVSS, Quarkus MCP server CVEs land with no fix, Connect gains native voicemail, and OpenAI's cyber model reaches Bedrock for approved customers; no AWS exam changes beyond the MLA-C01 cut-off on 13 Jan",
+      "items": [
+        {
+          "category": "Security",
+          "title": "OWASP AIVSS v1.0 released: severity scoring for agentic AI vulnerabilities",
+          "summary": "Dated 22 Dec: the unchanged CVSS v4.0 score is published beside an AIVSS score built from five agentic labels (language-mediated control, context persistence, control propagation, reward hacking, extension binding surface), an Effect Class and two lookup tables, with no arithmetic. Missing evidence is recorded as X and shown as a score range. Browser calculator aivss-calc 1.5.0 is available. Highlighted in SK's newsletters (Ken Huang, Agentic AI, 22 Dec).",
+          "url": "https://aivss.owasp.org/"
+        },
+        {
+          "category": "Security",
+          "title": "Two Quarkus MCP server CVEs with no fix yet",
+          "summary": "Red Hat published CVE-2026-157950 (8.8, High) on 24 Dec: predictable IDs for notification connections let an authenticated user read, change or stop other users' MCP notification streams. CVE-2026-157949 (6.5, Medium, 22-23 Dec) lets one client answer a server-initiated request meant for another. No fixed versions are listed; restrict who can connect and don't share one MCP server across untrusted tenants.",
+          "url": "https://cve.report/CVE-2026-157950"
+        },
+        {
+          "category": "Contact center",
+          "title": "Amazon Connect Customer adds native voicemail",
+          "summary": "Added to the docs on 18 Dec: a 'Transfer to voicemail' flow block records the caller and delivers the message to agents as a task, with optional transcript, PII redaction and sentiment from conversational analytics. Voicemail contacts aren't counted as abandoned and contact records carry a VoicemailInfo object. Billed as tasks plus analytics and recording storage. The same December notes add Live Screen Monitoring for supervisors (Windows client 4.0.0+).",
+          "url": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-release-notes.html"
+        },
+        {
+          "category": "Models",
+          "title": "Daybreak Red (GPT-6.2 Cyber) on Amazon Bedrock for approved customers",
+          "summary": "Posted 21 Dec: OpenAI's security-focused model is on Bedrock only for customers approved in OpenAI's Daybreak access program, then enabled through the AWS account team. Private Safety Processing (preview) keeps retained inputs and outputs in your own S3 bucket under your KMS key.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/"
+        },
+        {
+          "category": "Certification",
+          "title": "No new AWS AI exam changes; MLA-C01 closes 13 Jan 2027",
+          "summary": "No new, retired or repriced AWS AI exams found for 27-28 Dec. The MLA certification page says MLA-C01 can be taken in all languages through 13 January 2027; MLA-C02 is still in beta (USD 75) with GA dates listed as TBD.",
+          "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+        }
+      ],
+      "careerAction": "This week: score two findings from your CoE threat model (for example prompt injection through a Connect chat transcript and a shared MCP server reaching PHI) in the AIVSS v1.0 calculator next to their CVSS scores, and add the AIVSS column to your agent risk register. Pair it with a 5-10 task eval set from real contact-center intents that tracks cost per successful task across Opus 5.6 and Sonnet 5.6 — together they give you a security-and-quality governance story for principal-level interviews."
+    },
+    {
       "week": "2026-12-27",
       "headline": "Quiet holiday week: Claude Sonnet 5.6 and Opus 5.6 reach AWS, Fable 5.2 gets EU-only cross-Region inference, Connect adds 50 voices, name-based Cases APIs and two-Region Customer Profiles, and Cloudflare shares lessons from AI-driven attacks; no AWS exam changes",
       "items": [
