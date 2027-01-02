@@ -15,7 +15,7 @@ A small static web app that tracks enterprise GenAI for an Amazon Connect and AW
 - **Career**
   - **Career plan**: positioning and a 12-month roadmap
   - **Amazon prep**: the 16 Leadership Principles with questions and story hints, Principal Engineering tenets, system design and writing
-  - **GenAI interview prep**: questions with model answers and six use-case designs
+  - **GenAI interview prep**: questions with model answers and ten use-case designs
   - **AI labs in India**: which labs hire in India and which roles fit
 - **Archive**: every weekly update
 
