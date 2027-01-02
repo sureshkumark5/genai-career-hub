@@ -1,5 +1,5 @@
 {
-  "lastReviewed": "2026-12-28",
+  "lastReviewed": "2027-01-02",
   "intro": "Built from a LinkedIn System Design Roadmap post (50+ topics), with two groups and extra topics added for a Principal GenAI and contact center move. Each topic has a one-line idea, why it matters for enterprise contact center and AWS GenAI work, a likely interview question and one source that was opened and checked.",
   "principalLens": [
     "Start from requirements and numbers: calls, turns, tokens, latency budget.",
@@ -642,7 +642,7 @@
           "id": "ai-mcp",
           "name": "Model Context Protocol (MCP)",
           "what": "Open standard for exposing tools and data to AI applications.",
-          "why": "Wrap each LOB system once as an MCP server and every agent can reuse it; govern the catalog like an API portfolio. The Dec 2026 Quarkus MCP CVEs show why each server needs Origin checks on every transport and per-tenant isolation.",
+          "why": "Wrap each LOB system once as an MCP server and every agent can reuse it; govern the catalog like an API portfolio. The Dec 2026 Quarkus MCP CVEs and the exploited UI-TARS flaw (CVE-2026-81735) show why each server must bind to localhost unless exposed on purpose, require auth and Origin checks on every transport, and isolate tenants.",
           "ask": "How would you govern 200 MCP tools across 50 lines of business?",
           "url": "https://modelcontextprotocol.io/",
           "added": true

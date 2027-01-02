@@ -1,6 +1,43 @@
 {
   "entries": [
     {
+      "week": "2027-01-02",
+      "headline": "New Year week: Connect Customer widens proficiency levels to 0-10 and lets you turn off after-contact work per agent, a CVSS 10 flaw in ByteDance's UI-TARS MCP servers is being exploited with no npm fix, and MLA-C01 closes on 13 Jan; no other AWS exam changes",
+      "items": [
+        {
+          "category": "Contact center",
+          "title": "Connect Customer proficiency levels now run 0 to 10",
+          "summary": "Posted 31 Dec: agent proficiency levels widen from 1-5 to 0-10, so proficiency-based routing can tell new hires from experts in the same skill. Existing proficiencies and routing criteria keep working unchanged. All Regions where Connect Customer is offered.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/"
+        },
+        {
+          "category": "Contact center",
+          "title": "After contact work can be disabled per agent",
+          "summary": "Posted 29 Dec: administrators can switch off ACW for individual agents, per channel, so they go straight to the next contact; agents can still request ACW manually with a configurable timeout. All commercial Regions and GovCloud (US-West) where Connect Customer is offered.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/"
+        },
+        {
+          "category": "Contact center",
+          "title": "Persisted flow attributes in Connect Customer",
+          "summary": "Posted 17 Dec and missed in earlier weeks: a value captured once, such as a caller's verification result, can be reused across flows and modules in the same interaction, which cuts repeat authentication across LOB hand-offs. All Connect Customer Regions.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/connect-customer-persist-flow-attributes/"
+        },
+        {
+          "category": "Security",
+          "title": "UI-TARS MCP servers: CVSS 10 flaw exploited, no npm fix",
+          "summary": "CVE-2026-81735: in HTTP mode, ByteDance UI-TARS's mcp-http-server bound to all interfaces with optional authentication, so anyone reaching the port could run shell commands or read and write files. The fix (bind to 127.0.0.1) was merged on GitHub but never published to npm, and SecurityWeek reported exploitation on 30 Dec. Lesson for any MCP server: bind to localhost, require auth on every transport, and pin packages rather than running 'npx -y'.",
+          "url": "https://github.com/advisories/GHSA-p68p-fq8j-3639"
+        },
+        {
+          "category": "Certification",
+          "title": "MLA-C01 closes 13 Jan; no other AWS AI exam changes",
+          "summary": "No new, retired or repriced AWS AI exams found for 28 Dec to 2 Jan. The MLA certification page says MLA-C01 can be taken in all languages through 13 January 2027; MLA-C02 stays in beta at USD 75 with GA dates still listed as TBD.",
+          "url": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+        }
+      ],
+      "careerAction": "This week: write a one-page design note for one LOB that uses the new 0-10 proficiency levels to route new hires and experts separately, persisted flow attributes to authenticate a member once across flows, and per-agent ACW rules. Add an idempotency-key rule to every write tool the agent calls, the 'refund sent twice' pattern from Aishwarya Srinivasan's 1 Jan newsletter. It is a concrete routing-plus-agent story for interviews and for your migration team."
+    },
+    {
       "week": "2026-12-28",
       "headline": "Quiet holiday catch-up: OWASP AIVSS v1.0 gives agentic AI flaws a severity score beside CVSS, three Quarkus MCP server CVEs land with no fix, Connect gains native voicemail, and OpenAI's cyber model reaches Bedrock for approved customers; no AWS exam changes beyond the MLA-C01 cut-off on 13 Jan",
       "items": [
@@ -19,8 +56,8 @@
         {
           "category": "Contact center",
           "title": "Amazon Connect Customer adds native voicemail",
-          "summary": "In the December release notes (document history dated 18 Dec): a 'Transfer to voicemail' flow block records the caller and delivers the message to agents as a task, with optional transcript, PII redaction and sentiment from conversational analytics. Voicemail contacts aren't counted as abandoned and contact records carry a VoicemailInfo object. Billed as tasks plus analytics and recording storage. The same December notes add Live Screen Monitoring for supervisors (Windows client 4.0.0+).",
-          "url": "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-release-notes.html"
+          "summary": "Generally available 16 Dec: callers can leave a message when agents are unavailable, and voicemails reach agents as contacts in the workspace or by email or SMS, routed to specific agents or teams. The release notes describe a 'Transfer to voicemail' flow block, optional transcripts, PII redaction and sentiment, and say voicemail contacts aren't counted as abandoned. Regions include N. Virginia, Oregon, Frankfurt, London, Tokyo, Sydney and Singapore. The same December notes add Live Screen Monitoring for supervisors (Windows client 4.0.0+).",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-voicemail-ga/"
         },
         {
           "category": "Models",
