@@ -366,8 +366,12 @@
         el("article", { class: "card" },
           el("span", { class: "badge quiet" }, v.kind || "Video"),
           el("h3", { style: "margin-top:6px" }, link(v.url, v.title)),
-          v.added ? el("p", { class: "meta" }, "Added " + v.added) : null,
-          v.note ? el("p", null, v.note) : null
+          el("p", { class: "meta" }, [v.speaker, v.length, v.published ? "published " + v.published : null, v.added ? "added " + v.added : null].filter(Boolean).join(" · ")),
+          v.note ? el("p", null, v.note) : null,
+          (v.takeaways || []).length ? el("details", { class: "answer" },
+            el("summary", null, "Takeaways (" + v.takeaways.length + ")"),
+            el("ul", { class: "list" }, v.takeaways.map(t => el("li", null, stamp(v.url, t.at), t.at ? " " : null, t.text)))) : null,
+          v.forYou ? el("div", { class: "callout" }, el("strong", null, "For you"), v.forYou) : null
         )
       )),
       el("h2", null, "Questions with model answers"),

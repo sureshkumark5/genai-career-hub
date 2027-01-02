@@ -1,6 +1,6 @@
 {
-  "lastReviewed": "2026-12-13",
-  "intro": "Practice bank for principal / architect GenAI interviews: a whiteboard framework, questions with level-3 answers, and six use-case system designs drawn from enterprise contact-center and health-payer work. Answer from your own systems first; the AWS services named are one way to build each design, not the only way.",
+  "lastReviewed": "2027-01-02",
+  "intro": "Practice bank for principal / architect GenAI interviews: a whiteboard framework, questions with level-3 answers, and ten use-case system designs drawn from enterprise contact-center and health-payer work. Answer from your own systems first; the AWS services named are one way to build each design, not the only way.",
   "framework": [
     {"step": "Frame", "detail": "Restate the business goal, users, channels and the one metric that defines success (containment, handle time, cost per resolution)."},
     {"step": "Constrain", "detail": "Ask about volume, latency budget, data sensitivity (PHI/PII), regions, accuracy bar and what a wrong answer costs."},
@@ -12,18 +12,44 @@
   ],
   "videos": [
     {
-      "title": "GenAI interview video (long-form)",
-      "url": "https://youtu.be/OqS8-u-cJ1I",
+      "title": "The Old Way of Building AI Projects Won't Get You Hired in 2027",
+      "url": "https://www.youtube.com/watch?v=OqS8-u-cJ1I",
       "kind": "Video",
+      "speaker": "Aish Reganti (ex-AWS tech lead): six portfolio projects, each with a public dataset and the evals to run",
+      "length": "22 min",
+      "published": "2026-12-10",
       "added": "2026-12-13",
-      "note": "Added at your request. Summary pending: the video page could not be read from the update environment, so no takeaways are recorded yet."
+      "note": "Six projects in rising difficulty, each with a public dataset, the decisions to make and the evals that prove them. Summarised from the video's own transcript on 2 Jan 2027.",
+      "takeaways": [
+        {"at": "0:00", "text": "Listing RAG, agents and MCP on a resume no longer stands out. Projects must show the decisions you made, the trade-offs, and look like what companies ship today."},
+        {"at": "0:52", "text": "Project 1, document intelligence: turn messy documents into validated JSON. Compare OCR-style parsers with multimodal models on cost and accuracy, add schema validation, and score field-level precision and recall on a labelled slice (CUAD contracts)."},
+        {"at": "4:53", "text": "Project 2, enterprise search: cited answers over Slack, email, Jira and wiki-style data (Enterprise RAG Bench). Choose chunking, embeddings and keyword, semantic or hybrid search with reranking; measure factuality, context recall, context precision and p95/p99 latency."},
+        {"at": "8:41", "text": "Project 3, conversation intelligence: speech to a structured summary with action items (AMI, about 100 hours of meetings). Compare speech-to-text models, add diarization, track word and diarization error rates, and calibrate an LLM judge against human ratings."},
+        {"at": "11:11", "text": "If it runs live, add operational metrics: time to first output, words per second against speaking pace, and time to first audio for a spoken summary."},
+        {"at": "12:14", "text": "Project 4, sovereign AI: a small open-weight model (2-4B parameters) against a frontier API on BillSum or PubMedQA. Close the gap with LoRA or QLoRA, quantization and inference tuning (continuous batching, KV cache), and find the volume where self-hosting pays."},
+        {"at": "16:10", "text": "Project 5, multi-step agent on tau-bench (retail, airline, telecom tools and policies): a ReAct loop, full traces, guardrails and human sign-off for actions that can't be undone. Measure task success, tool accuracy, escalation rate and pass@k."},
+        {"at": "18:58", "text": "Project 6, work backwards from target companies: have an agent read their job listings and engineering blogs, quote the problems they call hard, and propose two projects you can build in two weeks, each with a metric and a public dataset. Her prompt is linked in the video description."},
+        {"at": "21:39", "text": "AI can generate code; what companies hire for is judgement and decisions."}
+      ],
+      "forYou": "Project 3 is your home ground: build it on contact-center audio with Contact Lens transcripts and a Bedrock summary scored by a calibrated judge, which is also design D10 below. Project 5 maps to D1 and Blueprint A, and tau-bench's airline and telecom domains are contact-center tasks. Run project 6's prompt against the roles you're aiming for and keep its output in your private notes rather than on this public site."
     },
     {
-      "title": "GenAI interview short",
-      "url": "https://youtube.com/shorts/d4lU5dr5bF4",
+      "title": "Skills vs Sub-Agents: Most Engineers Get This Wrong",
+      "url": "https://www.youtube.com/watch?v=d4lU5dr5bF4",
       "kind": "Short",
+      "speaker": "Aish Reganti",
+      "length": "2 min",
+      "published": "2026-11-16",
       "added": "2026-12-13",
-      "note": "Added at your request. Summary pending: the video page could not be read from the update environment, so no takeaways are recorded yet."
+      "note": "A common AI engineering interview question answered at three levels. Summarised from the video's own transcript on 2 Jan 2027; the model answer is now question 'Skills or sub-agents?' below.",
+      "takeaways": [
+        {"at": "0:18", "text": "Level 1: a skill is a playbook (instructions and resources) the same agent loads and follows in its own context with its existing tools. A sub-agent gets its own context window, instructions and loop, and reports back."},
+        {"at": "0:41", "text": "Example: following the company's code-review guidelines is a skill; a second agent reviewing code while the main agent keeps building is a sub-agent."},
+        {"at": "1:01", "text": "Level 2: how much context does the task need? A bug hunt across thousands of lines would flood the main context, so a sub-agent reads it and returns a short summary."},
+        {"at": "1:23", "text": "Level 3: cost. A skill stays in the same loop and keeps prefix caching; a sub-agent adds tokens, latency and handoff loss. Worth it for parallel, independent work, not for a procedure the main agent could follow."},
+        {"at": "1:53", "text": "They combine: a sub-agent can load the same skills."}
+      ],
+      "forYou": "In contact-center terms, an LOB's compliance script or disclosure rules is a skill, while gathering claim evidence across systems for an appeal (design D4) is sub-agent work."
     },
     {
       "title": "Give Me 30 Minutes, I'll Give You 10+ Years of AI Engineering Knowledge",
@@ -49,6 +75,9 @@
     {"id": "q-agent-single-multi", "category": "Agents", "level": "Principal", "q": "Single agent or multi-agent? When do you split?",
      "answer": "Start with one agent and a small tool set; split only when evals show it breaking, for example too many tools, conflicting instructions or context overflow. Prefer an orchestrator with domain sub-agents over peer-to-peer chatter: sub-agents give context isolation and can run smaller models, but every hop adds latency, cost and failure modes. Agents are not microservices; do not split by team boundary.",
      "followUps": ["How do sub-agents share state safely?", "Where does A2A fit versus MCP?"]},
+    {"id": "q-skills-subagents", "category": "Agents", "level": "Senior", "q": "Skills or sub-agents: when do you use which?",
+     "answer": "A skill is a playbook the same agent loads on demand (instructions, examples, scripts) and follows in its own context with its own tools; a sub-agent is a separate model run with its own context window and loop that returns a result. Use a skill when the task needs procedure, such as an LOB's disclosure rules or a QA rubric. Use a sub-agent when the task would flood the main context (reading a long claim history, searching many systems) or can run in parallel, and return a short, structured summary. The level-3 point is cost: a skill keeps the same loop and its prompt cache, while a sub-agent adds tokens, latency and a lossy handoff, so it has to earn its place with isolation or parallelism. The two combine: a sub-agent can load skills.",
+     "followUps": ["How do you stop information being lost in the handoff back?", "How would you evaluate whether splitting into a sub-agent helped?"]},
     {"id": "q-agent-tools", "category": "Agents", "level": "Senior", "q": "How do you design tools (MCP servers) for an enterprise agent?",
      "answer": "Expose business actions, not raw APIs: get_member_eligibility, not GET /v3/members. Keep the first release read-only, give each tool a tight schema, clear description and idempotency key, and annotate risk (read, write, destructive). Put the MCP servers behind a gateway that applies identity, policy and rate limits, and version tools like APIs so evals can pin a version.",
      "followUps": ["How do you stop a prompt-injected agent from calling a write tool?", "Stateless vs stateful MCP servers: which and why?"]},
@@ -185,6 +214,78 @@
       "tradeoffs": ["LLM judges vs human review: scale vs trust", "Open-source (Langfuse, Phoenix) vs managed tooling", "How much production data to store given PHI"],
       "metrics": ["Eval pass rate per release", "Judge-human agreement", "Mean time to detect a regression", "Cost and latency vs SLO"],
       "probe": "Interviewers want to hear how you started with error analysis, not with a metrics dashboard."
+    },
+    {
+      "id": "D7",
+      "title": "Multi-LOB contact center on one Amazon Connect platform",
+      "prompt": "Design one Amazon Connect platform for 50+ lines of business: shared flows, per-LOB configuration, isolation between LOBs and safe releases.",
+      "requirements": ["Onboard a new LOB by configuration, not new flows", "One LOB's change or spike can't break another", "Every flow change goes through CI/CD with rollback", "Reporting and cost per LOB"],
+      "lanes": [
+        {"name": "Entry", "items": ["LOB phone numbers and chat widgets", "One shared entry flow", "LOB set from the dialled number or widget"]},
+        {"name": "Configuration", "items": ["Per-LOB settings in Connect data tables (hours, greetings, features)", "Feature flags per LOB", "Predefined attributes"]},
+        {"name": "Flows", "items": ["Shared flow modules (authentication, menus, transfer, callback) with versions and aliases", "Thin LOB flows only where behaviour truly differs"]},
+        {"name": "Routing and people", "items": ["Queues and routing profiles per LOB", "Security profiles and hierarchies scoped to each LOB", "Agent proficiencies for shared skills"]},
+        {"name": "Delivery", "items": ["Flows as code: console edits exported to templates, deployed by Terraform or CloudFormation", "Dev, test and prod instances", "Each LOB pinned to a module alias; canary one LOB first"]},
+        {"name": "Operations", "items": ["Quota headroom dashboard", "Contact records streamed out with an LOB tag", "Global Resiliency pair (design D9)"]}
+      ],
+      "flow": ["Call lands on an LOB number; the shared entry flow sets the LOB attribute", "Flow reads that LOB's hours, greeting and feature switches from a data table", "Shared modules run authentication, intent capture and self-service", "Contact goes to the LOB's queue; proficiency routing picks the agent", "The contact record streams out tagged with the LOB for reporting and chargeback", "A change is made in dev, exported as code, reviewed in a pull request and promoted one LOB alias at a time"],
+      "tradeoffs": ["One instance or several: AWS recommends a single instance (or one Global Resiliency pair) unless regulation, data residency, telephony or latency force a split. Several instances give isolation and a smaller blast radius but fragment reporting and cost more to run", "Config-driven shared flows vs per-LOB flows: consistency and onboarding speed vs LOB freedom", "Data-table lookups at contact time vs values fixed at deploy: change without a release vs tested before it ships"],
+      "metrics": ["Days to onboard a new LOB", "Change failure rate and time to roll back", "Quota headroom (concurrent calls, API rates)", "Per-LOB handle time, containment and cost per contact"],
+      "probe": "Expect questions on shared quotas (one LOB's outbound campaign eating another's concurrency), how you roll back a bad module version for one LOB only, and who approves a change to a shared module. A useful data point: Booking.com's flows-as-code pipeline cut promotion effort by about 93% across 90 flows (AWS Contact Center blog, 23 Oct 2026)."
+    },
+    {
+      "id": "D8",
+      "title": "Legacy contact center to Amazon Connect, LOB by LOB",
+      "prompt": "Move a legacy contact center to Amazon Connect in waves, with a parallel run, number porting and a way back for each LOB.",
+      "requirements": ["No lost calls at cutover", "Agents productive on day one", "Rollback for an LOB within minutes", "Legacy and Connect metrics stay comparable"],
+      "lanes": [
+        {"name": "Discover", "items": ["Inventory numbers, IVR trees, queues, skills and integrations", "Baseline handle time, service level and transfer rate per LOB", "Pick a small pilot LOB"]},
+        {"name": "Build", "items": ["Flows as code and per-LOB config (design D7)", "Integrations through Lambda and APIs", "Quota raises requested early"]},
+        {"name": "Telephony bridge", "items": ["Carrier forwarding from legacy numbers to Connect numbers", "Port numbers in waves", "Legacy routing kept live until each port completes"]},
+        {"name": "People", "items": ["Agent desktop and training", "Supervisors and workforce management", "Hypercare team"]},
+        {"name": "Cutover control", "items": ["Share of traffic forwarded per LOB", "Go/no-go checklist", "Rollback runbook"]},
+        {"name": "Observe", "items": ["Side-by-side dashboards", "Contact records streamed from day one", "Daily defect triage"]}
+      ],
+      "flow": ["Pilot LOB built and tested on temporary Connect numbers", "Forward a slice of that LOB's legacy traffic to Connect (parallel run)", "Compare against the baseline and fix defects", "Submit the port request: US and Canada ports typically take 2-4 weeks and can't be submitted more than 30 days before the port date; elsewhere allow 2-6 months", "Port day: numbers move, with legacy routing still available as fallback", "Hypercare, then retire that LOB on the legacy platform", "Repeat in waves; each wave should take fewer days than the last"],
+      "tradeoffs": ["Big bang vs LOB waves: one outage window vs a longer period running two platforms", "Forward first vs port first: a port is hard to reverse, while forwarding can be rolled back by changing the forward. Ask AWS Support how a completed port is reversed before you need it", "Like-for-like IVR vs redesign: land each LOB like-for-like first, then add proficiency routing and AI agents once it is stable"],
+      "metrics": ["Abandon rate and service level vs baseline during the parallel run", "Defects per wave and time to fix", "Days per wave", "Agent sign-in issues on day one"],
+      "probe": "Interviewers ask what you do if a port slips or lands on the wrong day, how you roll back after numbers have moved, and how you avoid a flag day for thousands of agents. Know the porting facts: the losing carrier usually sets the date, an error on the Letter of Authorization resets the clock, and requests with more than 10 number ranges or locations are run as a project with AWS."
+    },
+    {
+      "id": "D9",
+      "title": "Two-Region resilient contact center with a GenAI layer",
+      "prompt": "Keep voice, chat, agent desktops and AI self-service running through a full AWS Region outage for a US health payer.",
+      "requirements": ["Recover in minutes, not hours", "Agents keep working from the other Region", "AI self-service degrades gracefully and never blocks a call", "Prove it with regular game days"],
+      "lanes": [
+        {"name": "Connect", "items": ["Connect Global Resiliency pair: N. Virginia and Oregon", "Traffic distribution group moves calls and agents in 10% steps or all at once", "Phone numbers global to both Regions"]},
+        {"name": "Replicated config", "items": ["ReplicateInstance syncs users, queues, routing profiles, flows, modules, hours and prompts", "Not synced: Lambda, Lex bots, prompts stored in S3, other external integrations", "Flows use $.AwsRegion, never a hard-coded Region"]},
+        {"name": "Data", "items": ["Customer Profiles Global Resiliency", "DynamoDB global tables for app state", "Lex Global Resiliency, or a bot per Region"]},
+        {"name": "GenAI layer", "items": ["Bedrock cross-Region inference profiles", "Agent runtime and MCP tools deployed in both Regions", "Fallback to a deterministic flow or a queue when AI is down"]},
+        {"name": "Control", "items": ["Composite CloudWatch alarms on dependencies", "EventBridge handler calls UpdateTrafficDistribution", "Approval gate before a production shift"]},
+        {"name": "Prove", "items": ["AWS FIS experiment per dependency", "Regular Region-switch game day"]}
+      ],
+      "flow": ["Normal state: 100% of calls and agents in N. Virginia", "A dependency fails, for example the account-lookup Lambda starts erroring", "The composite alarm fires; the handler waits, re-checks and asks for approval", "UpdateTrafficDistribution shifts calls and agents to Oregon", "Calls run on replicated flows; Lambda, Lex and AI agents answer from the Oregon copies", "Profiles and state are already replicated, so agents see the same customer", "Shift back gradually once the primary is healthy"],
+      "tradeoffs": ["Active/standby vs a standing split such as 50/50: simpler runbooks vs always-warm capacity and a smaller switch", "Automatic vs approved failover: faster recovery vs avoiding a flap on a false alarm (AWS's own sample recommends an approval gate in production)", "Cross-Region inference keeps models available but sends requests to other Regions: check the profile's Regions against data-residency and BAA terms", "Global Resiliency is the only AWS-supported multi-Region design for Connect; a home-grown two-instance setup risks reduced limits and SLA coverage"],
+      "metrics": ["Time to shift traffic, measured in game days", "Calls lost during a shift", "Drift alerts between Regions (Lambda, Lex, prompt versions)", "Share of contacts served by the fallback when AI is down"],
+      "probe": "Interviewers go straight to what is not replicated (Lambda, Lex, S3 prompts, agent-to-distribution-group assignments), how you keep it in sync, and how you test without hurting real callers. Global Resiliency pairs are N. Virginia-Oregon, Frankfurt-London and Tokyo-Osaka, and access goes through your AWS Solutions Architect or TAM."
+    },
+    {
+      "id": "D10",
+      "title": "Post-call analytics pipeline at 50,000 calls an hour",
+      "prompt": "Produce transcripts, summaries, QA scores and dashboards within 15 minutes of each call ending, for 50,000 calls an hour.",
+      "requirements": ["Nothing in the live call path", "Redact PII and PHI before anything reaches a model or dashboard", "Each call processed once, even on retries", "Cost per contact visible per LOB"],
+      "lanes": [
+        {"name": "Sources", "items": ["Contact Lens post-call analysis in S3 (Analysis/Voice/, redacted copy under Redacted/)", "Contact records to Kinesis Data Streams or Firehose", "EventBridge: Contact Lens Analysis State Change and contact events"]},
+        {"name": "Ingest", "items": ["EventBridge rule per event type", "SQS queue with a dead-letter queue", "Idempotency key: contact ID plus stage"]},
+        {"name": "Enrich", "items": ["Bedrock summary, reason and disposition as structured output", "QA scoring: Contact Lens evaluations or a calibrated LLM judge", "Join LOB, queue and agent from the contact record"]},
+        {"name": "Store", "items": ["S3 data lake partitioned by date and LOB", "Glue catalog and Athena", "DynamoDB status per contact"]},
+        {"name": "Serve", "items": ["Dashboards (QuickSight or Grafana)", "Summary written back to the case or CRM", "Alerts on rule matches"]},
+        {"name": "Control", "items": ["Batch inference for backfills and re-scoring", "Budgets per LOB", "Human QA sample to calibrate the judge"]}
+      ],
+      "flow": ["Call ends; Contact Lens finishes its post-call analysis", "The analysis state-change event reaches EventBridge; a rule puts the contact ID on SQS", "A worker reads the redacted transcript from S3", "Bedrock returns summary, reason and QA score as JSON, checked against a schema", "Results are written to S3 and DynamoDB keyed by contact ID, so a retry overwrites instead of duplicating", "Dashboards refresh and the summary is attached to the case", "Failures land in the dead-letter queue and a replay job re-drives them"],
+      "tradeoffs": ["Real time vs post-call: streamed analysis segments (Kinesis) serve live agent assist; post-call processing is cheaper and enough for QA and dashboards", "On-demand vs batch inference: a 15-minute target needs on-demand calls; batch inference suits backfills", "Built-in Contact Lens summaries and evaluations vs your own Bedrock prompts: less to build vs more control over format and model", "Redacted vs original transcript: give models and dashboards the redacted copy, lock the original down for audit, and delete both when a recording must go"],
+      "metrics": ["p95 time from call end to dashboard", "Queue backlog and dead-letter count", "Cost per contact per LOB (Contact Lens plus tokens)", "Judge agreement with human QA"],
+      "probe": "Do the maths aloud: 50,000 calls an hour is about 14 a second, so two model calls per contact is roughly 28 requests a second against your Bedrock quotas. Expect questions on a 3x backlog after an outage (queue buffering, concurrency caps), double-scoring on retries, and PHI leaking into logs, prompts or dead-letter payloads. Contact Lens files output by the time the agent connected, not when the call started, which matters for daily batches."
     }
   ]
 }
